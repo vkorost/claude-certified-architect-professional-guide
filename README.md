@@ -4,11 +4,13 @@
 
 ### The Decisions the Exam Tests
 
-A practitioner guide for the Anthropic **CCAR-P** certification: 21 chapters, around 80K words, covering all 38 objectives across the seven exam domains. Pattern selection, context strategy, retrieval design, integration surfaces, evaluation, safety and guardrail placement, stakeholder communication, and the lifecycle work that starts after a system ships.
+A practitioner guide for the Anthropic **CCAR-P** certification: 21 chapters, around 80K words, across all seven exam domains. Pattern selection, context strategy, retrieval design, integration surfaces, evaluation, safety and guardrail placement, stakeholder communication, and the lifecycle work that starts after a system ships.
 
-The editorial position is this: the exam tests decisions, not features. Much of what it asks has no documentation page behind it, because it is asking how an architect behaves and not how Claude behaves. So the book argues each decision to the point where the trade-off is visible, on the theory that reasoning transfers to a question nobody has seen and a memorised answer does not.
+> **Blueprint change, 7 December 2026.** Anthropic has published exam guide **version 1.1**, effective 7 December 2026. It reweights the domains, halves Domain 6, and replaces the 38 objectives with 39 named skills. This book was written against version 1.0 and is being revised. The [coverage map](./book/chapters/95-coverage-map.md) is already rebuilt against 1.1 and states, skill by skill, where the book is complete, partial, or silent. Read the [Coverage cutoff](#coverage-cutoff) section before you plan your study time.
 
-> **Tested.** I sat CCAR-P on 1 September 2026 and [passed](https://www.credly.com/badges/91687ca6-d512-417b-868a-3dba245c59fe) with a scaled score of 973 against a pass mark of 720, missing 2 questions on the whole exam. This book was the only book I read to understand the material. There were no other books, tutorials or courses.
+The editorial position is this: the exam tests decisions, not features. Much of what it asks has no documentation page behind it, because it is asking how an architect behaves and not how Claude behaves. So the book argues each decision to the point where the trade-off is visible, on the theory that reasoning transfers to a question nobody has seen and a memorized answer does not.
+
+> **Tested.** I sat CCAR-P on 1 September 2026 and [passed](https://www.credly.com/badges/91687ca6-d512-417b-868a-3dba245c59fe) with a scaled score of 973 against a pass mark of 720, missing 2 questions on the whole exam. This book was the only book I read to understand the material. There were no other books, tutorials or courses. That sitting was against exam guide version 1.0; the blueprint was revised for 7 December 2026, and the result says nothing about the revised one.
 
 [**Video overview of the project**](https://youtu.be/2FctIa7_KNY)
 
@@ -16,7 +18,7 @@ The editorial position is this: the exam tests decisions, not features. Much of 
 
 Every chapter carries the same apparatus in the same order, so you can open one you have not read and know where you are.
 
-It opens with an italic summary naming the decision at stake and what it costs to get wrong. The headers underneath state their conclusions, which makes the header list inside a chapter a usable summary of it. Anything with parallel structure goes into a table instead of a paragraph. Mistakes get names, in bold. A mistake with a name is one you can recognise among options you are seeing for the first time.
+It opens with an italic summary naming the decision at stake and what it costs to get wrong. The headers underneath state their conclusions, which makes the header list inside a chapter a usable summary of it. Anything with parallel structure goes into a table instead of a paragraph. Mistakes get names, in bold. A mistake with a name is one you can recognize among options you are seeing for the first time.
 
 Each chapter then takes apart the way wrong answers are constructed from its own material, and closes that section on a three-column table pairing a signal in the question with the answer it normally points to and the trap it normally conceals. The rows are cues, not worked cases, which is what lets them apply to a situation set in some industry the book never once mentions.
 
@@ -87,21 +89,21 @@ An ordering bet like that is only defensible if it costs no coverage, so the boo
 
 ## The seven domains
 
-Weights are the published ones. Read the chapter numbers as where this book spends its pages.
+Weights and domain names are version 1.1's, effective 7 December 2026. Read the chapter numbers as where this book spends its pages, which is not the same thing: see the [coverage map](./book/chapters/95-coverage-map.md) for the per-skill picture.
 
-- **Solution Design & Architecture** (17%, Chs [1](./book/chapters/01-what-you-are-being-asked-to-decide.md), [3](./book/chapters/03-sizing-scoping-feasibility.md), [4](./book/chapters/04-augmented-call-workflow-agent.md), [5](./book/chapters/05-when-a-second-agent-is-a-liability.md)): the gap between a business problem and an architecture, which is where most of this domain lives, the one question that selects between an augmented call, a workflow and an agent, why the wrong pattern still works and only bills you later, and the reasons a second agent gets chosen that have nothing to do with the work.
-- **Claude Models, Prompting & Context Engineering** (13%, Chs [4](./book/chapters/04-augmented-call-workflow-agent.md), [7](./book/chapters/07-model-context-window-context-strategy.md), [8](./book/chapters/08-prompts-as-architecture.md)): the working-memory cliff, the three things that actually decide a model choice, and a prompt treated as a durable component with a version, a cache key, an ordering dependency and a failure mode instead of as text you tweak.
-- **Integration** (19%, Chs [6](./book/chapters/06-reference-architectures-and-live-state.md), [7](./book/chapters/07-model-context-window-context-strategy.md), [9](./book/chapters/09-chunking-indexing-retrieval.md), [10](./book/chapters/10-entry-points-routes-integration.md), [11](./book/chapters/11-the-numbers-before-you-build.md), [12](./book/chapters/12-observability-at-scale.md)): two query shapes with opposite requirements, why live state does not belong in an index, chunk size as the knob that is almost never the problem, and which capabilities an agent holds, when their definitions load, and where authorisation actually sits.
-- **Evaluation, Testing & Optimization** (16%, Chs [11](./book/chapters/11-the-numbers-before-you-build.md), [12](./book/chapters/12-observability-at-scale.md), [13](./book/chapters/13-evals-as-acceptance-criteria.md), [14](./book/chapters/14-ab-shadow-and-not-overclaiming.md)): the sensible optimisation applied to a term that was never dominant, the difference between something that reads telemetry and something that produces it, evaluations as the definition of finished agreed before anyone can be embarrassed by the result, the grading ladder, and the 50-session winner.
-- **Governance, Safety & Risk Management** (14%, Chs [15](./book/chapters/15-the-safety-stack-and-guardrail-placement.md), [16](./book/chapters/16-human-review-by-stakes.md), [17](./book/chapters/17-proving-it-to-someone-who-was-not-there.md)): the two bars a control has to clear before it counts as a guardrail rather than a preference with good intentions, permission modes and the boundary that gets forgotten, review routed by stakes because volume is unaffordable and convenience is unsafe, and separating the constraint that disqualifies a design from the ones that merely make it expensive.
-- **Stakeholder Communication & Lifecycle Management** (14%, Chs [2](./book/chapters/02-discovery-is-elicitation.md), [3](./book/chapters/03-sizing-scoping-feasibility.md), [18](./book/chapters/18-defending-the-design.md), [19](./book/chapters/19-feedback-loops-and-slas.md), [20](./book/chapters/20-documentation-that-survives.md)): the constraint that was true all along and surfaces in week six, the feasibility verdict including a verdict of no, a design review as a test of whether the people who must approve it can tell that it is good, converting an unachievable demand into a measurable target, and documentation judged by whether somebody who was never involved can act on it.
-- **Developer Productivity & Operational Enablement** (7%, Ch [21](./book/chapters/21-team-enablement-and-debugging.md)): which layer a setting belongs at given who is supposed to be able to override it, and the debugging loop.
+- **Solution Design and Architecture** (18%, Chs [1](./book/chapters/01-what-you-are-being-asked-to-decide.md), [3](./book/chapters/03-sizing-scoping-feasibility.md), [4](./book/chapters/04-augmented-call-workflow-agent.md), [5](./book/chapters/05-when-a-second-agent-is-a-liability.md), [10](./book/chapters/10-entry-points-routes-integration.md)): the gap between a business problem and an architecture, which is where most of this domain lives, the one question that selects between an augmented call, a workflow and an agent, why the wrong pattern still works and only bills you later, and the reasons a second agent gets chosen that have nothing to do with the work.
+- **Claude Models, Prompting, and Context Engineering** (13%, Chs [4](./book/chapters/04-augmented-call-workflow-agent.md), [7](./book/chapters/07-model-context-window-context-strategy.md), [8](./book/chapters/08-prompts-as-architecture.md)): the working-memory cliff, the three things that actually decide a model choice, and a prompt treated as a durable component with a version, a cache key, an ordering dependency and a failure mode instead of as text you tweak.
+- **Integration** (21%, Chs [6](./book/chapters/06-reference-architectures-and-live-state.md), [7](./book/chapters/07-model-context-window-context-strategy.md), [9](./book/chapters/09-chunking-indexing-retrieval.md), [10](./book/chapters/10-entry-points-routes-integration.md), [11](./book/chapters/11-the-numbers-before-you-build.md), [12](./book/chapters/12-observability-at-scale.md)): two query shapes with opposite requirements, why live state does not belong in an index, chunk size as the knob that is almost never the problem, and which capabilities an agent holds, when their definitions load, and where authorization actually sits.
+- **Evaluation, Testing, and Optimization** (17%, Chs [7](./book/chapters/07-model-context-window-context-strategy.md), [11](./book/chapters/11-the-numbers-before-you-build.md), [12](./book/chapters/12-observability-at-scale.md), [13](./book/chapters/13-evals-as-acceptance-criteria.md), [14](./book/chapters/14-ab-shadow-and-not-overclaiming.md)): the sensible optimization applied to a term that was never dominant, the difference between something that reads telemetry and something that produces it, evaluations as the definition of finished agreed before anyone can be embarrassed by the result, the grading ladder, and the 50-session winner.
+- **Governance, Safety, and Risk Management** (16%, Chs [15](./book/chapters/15-the-safety-stack-and-guardrail-placement.md), [16](./book/chapters/16-human-review-by-stakes.md), [17](./book/chapters/17-proving-it-to-someone-who-was-not-there.md)): the two bars a control has to clear before it counts as a guardrail rather than a preference with good intentions, permission modes and the boundary that gets forgotten, review routed by stakes because volume is unaffordable and convenience is unsafe, and separating the constraint that disqualifies a design from the ones that merely make it expensive.
+- **Stakeholder Communication and Lifecycle Management** (7%, Chs [2](./book/chapters/02-discovery-is-elicitation.md), [3](./book/chapters/03-sizing-scoping-feasibility.md), [18](./book/chapters/18-defending-the-design.md), [19](./book/chapters/19-feedback-loops-and-slas.md), [20](./book/chapters/20-documentation-that-survives.md)): the constraint that was true all along and surfaces in week six, the feasibility verdict including a verdict of no, a design review as a test of whether the people who must approve it can tell that it is good, converting an unachievable demand into a measurable target, and documentation judged by whether somebody who was never involved can act on it.
+- **Developer Productivity and Operational Enablement** (8%, Ch [21](./book/chapters/21-team-enablement-and-debugging.md)): which layer a setting belongs at given who is supposed to be able to override it, and the debugging loop.
 
-Each chapter names the mistakes that wrong answers are built out of, in bold, because a mistake you can name is one you can recognise in an option list you have never seen.
+Each chapter names the mistakes that wrong answers are built out of, in bold, because a mistake you can name is one you can recognize in an option list you have never seen.
 
 ## How it was made
 
-The corpus is Anthropic's own documentation, downloaded in August 2026: close to 500 pages across the platform, Claude Code and the protocol specification. Plus the published exam guide, version 1.0, July 2026.
+The corpus is Anthropic's own documentation, downloaded in August 2026: close to 500 pages across the platform, Claude Code and the protocol specification. Plus the published exam guide, version 1.0, July 2026. Version 1.1 of the guide, effective 7 December 2026, arrived after the book was written and is being worked in; see [Coverage cutoff](#coverage-cutoff).
 
 Two of my own tools did the gathering.
 
@@ -110,7 +112,7 @@ Two of my own tools did the gathering.
 
 The book itself was assembled with Claude Code using techniques described in [weekend-diy-book](https://github.com/vkorost/weekend-diy-book): per-chapter assembly under explicit constraints, an anti-repetition registry, automated gates on every chapter, multi-pass review, editorial revision, and final DOCX generation. Every claim about how something behaves traces to a documentation page, and the endnote carries that page's own URL, so you are never handed a title you then have to go and search for.
 
-Those YouTube recordings ground no sentence in the book. They were read as a list of topics worth having on the table and never as evidence of anything. What a crowd repeats about an exam is a rumour that has been through a lot of mouths, and the useful response to a rumour is to go and look, not to print it. Where the recordings pointed at something, the book went to the documentation and found out. Where they went quiet on a topic the material clearly covers, that silence was treated as a warning and not as permission to skip it.
+Those YouTube recordings ground no sentence in the book. They were read as a list of topics worth having on the table and never as evidence of anything. What a crowd repeats about an exam is a rumor that has been through a lot of mouths, and the useful response to a rumor is to go and look, not to print it. Where the recordings pointed at something, the book went to the documentation and found out. Where they went quiet on a topic the material clearly covers, that silence was treated as a warning and not as permission to skip it.
 
 ## Download
 
@@ -132,7 +134,24 @@ The documentation vaults, the pipeline, and the working files are not published.
 
 ## Coverage cutoff
 
-Documentation sources were consulted through August 2026, and the exam guide is version 1.0, effective July 2026. The Claude platform, Claude Code and MCP are under active development, and the model lineup in particular moves faster than any book about it. The text documents behaviour as of its writing date. Verify time-sensitive claims against current documentation before relying on them for a production decision or for the exam.
+**Which exam guide this book was written against, and which one you are sitting.**
+
+The chapters were written against **exam guide version 1.0, effective July 2026**: 63 items, 38 objectives, and the seven-domain weights 17/13/19/16/14/14/7. Documentation sources were consulted through August 2026.
+
+Anthropic has since published **version 1.1, effective 7 December 2026**. It changes four things that matter to a candidate:
+
+- **70 items**, of which 60 are scored and 10 are unscored and not identified, up from 63 all-scored.
+- **Scenario-based multiple-choice** items throughout, where 1.0 also used multiple-response.
+- **Rebalanced weights**: Domain 1 → 18%, Domain 2 → 13%, Domain 3 → **21%**, Domain 4 → 17%, Domain 5 → 16%, Domain 6 → **7%**, Domain 7 → 8%. Domain 6 lost exactly half its weight; Integration is now more than a fifth of the exam.
+- **39 named skills with descriptions** in place of 38 terse objectives, rewritten across all seven domains, naming material the earlier guide did not: agent-runtime and deployment-surface selection, production reliability controls, the LLM-as-judge bias taxonomy, the context-lifecycle trio, and model version migration.
+
+**What this means for reading this book.** The [coverage map](./book/chapters/95-coverage-map.md) has been rebuilt against version 1.1 and carries a per-skill Coverage column: of the 39 skills, **30 are covered, 8 are partial, and 1 is a gap**. It also lists the nine specific things the book does not yet cover and where to read them instead. The chapters themselves are being revised against 1.1; this note will say so when that is done.
+
+If you are sitting the exam **on or after 7 December 2026**, version 1.1 is your blueprint, and the coverage map rather than the chapter order should drive how you ration your time. Anthropic distributes both guides through the Partner Academy, and the version and effective date are printed in the header of each.
+
+The Claude platform, Claude Code and MCP are under active development, and the model lineup in particular moves faster than any book about it. The text documents behavior as of its writing date. Verify time-sensitive claims against current documentation before relying on them for a production decision or for the exam.
+
+*Blueprint change reported by Michał of CERTain·exam in [issue #2](https://github.com/vkorost/claude-certified-architect-professional-guide/issues/2), and verified here against both guide PDFs.*
 
 ## AI assistance, scope of
 

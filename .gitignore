@@ -7,3 +7,13 @@
 book/*.pdf
 book/*.epub
 book/*.docx
+
+# book-pitfalls harness local state.
+#
+# .claude/settings.json and .book-pitfalls/ both hard-code absolute paths to
+# this machine's Python and home directory, so they are useless to anyone who
+# clones and would publish a local path. book-pitfalls.json is machine-neutral
+# and IS tracked: it records the genre and number-style decisions the checks
+# are graded against.
+.claude/
+.book-pitfalls/

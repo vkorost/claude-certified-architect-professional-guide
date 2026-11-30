@@ -17,7 +17,7 @@ You have an exam booked, or you are about to. That is the only reader this book 
 
 One rule governs the whole thing. Every paragraph has to **earn its place** against **something the exam actually tests**. Not against being interesting, not against being complete, and certainly not against sounding thorough. If a passage would not help you answer something you would otherwise get wrong, it is not here.
 
-There is a lot of good writing about building with these systems, and almost none of it is organised around what you will be asked. This is not a survey of the field. It is a working guide to 38 objectives across 7 domains, at roughly 80,000 words, which is a weekend to read and an evening to re-skim.
+There is a lot of good writing about building with these systems, and almost none of it is organized around what you will be asked. This is not a survey of the field. It is a working guide to the seven domains of the blueprint, at roughly 80,000 words, which is a weekend to read and an evening to re-skim.
 
 That length is deliberate. A **book you finish is worth more than a book you respect**, and the ground here is wide enough that a thorough treatment of it would never get read by the person who needs it most.
 
@@ -31,7 +31,7 @@ A **summary in italics**. What decision this chapter settles, and what it costs 
 
 **Tables, wherever the material has parallel structure**. A table communicates in forty words what prose needs four hundred for, and this book has a lot of ground to cover.
 
-**Named anti-patterns, in bold**. These matter more than they look. Wrong answers on this exam are built out of plausible mistakes, and a mistake you can name is one you can recognise in an option list you have never seen.
+**Named anti-patterns, in bold**. These matter more than they look. Wrong answers on this exam are built out of plausible mistakes, and a mistake you can name is one you can recognize in an option list you have never seen.
 
 A **section on how wrong answers get built**. Families of assumptions that wrong answers rest on, then a three-column table: what the scenario says, what the answer usually is, what the trap usually is. Those rows are written as **cues rather than cases**, so they fire on a scenario set in an industry this book never mentions.
 
