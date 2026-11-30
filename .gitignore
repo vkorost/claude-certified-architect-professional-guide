@@ -17,3 +17,8 @@ book/*.docx
 # are graded against.
 .claude/
 .book-pitfalls/
+
+# Session operating notes. Deliberately untracked: it records owner constraints,
+# machine-specific toolchain detail and the defect history, none of which belongs
+# in the published repository.
+CLAUDE.md
