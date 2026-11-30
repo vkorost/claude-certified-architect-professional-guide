@@ -4,9 +4,13 @@
 
 ### The Decisions the Exam Tests
 
-A practitioner guide for the Anthropic **CCAR-P** certification: 21 chapters, around 80K words, across all seven exam domains. Pattern selection, context strategy, retrieval design, integration surfaces, evaluation, safety and guardrail placement, stakeholder communication, and the lifecycle work that starts after a system ships.
+A practitioner guide for the Anthropic **CCAR-P** certification: 21 chapters, around 95K words, across all seven exam domains. Pattern selection, context strategy, retrieval design, integration surfaces, evaluation, safety and guardrail placement, stakeholder communication, and the lifecycle work that starts after a system ships.
 
-> **Blueprint change, 7 December 2026.** Anthropic has published exam guide **version 1.1**, effective 7 December 2026. It reweights the domains, halves Domain 6, and replaces the 38 objectives with 39 named skills. The book has been revised against it: the [coverage map](./book/chapters/95-coverage-map.md) is rebuilt on the 39 skills and **all thirty-nine are now covered**, with the nine the first edition did not reach written on 30 November 2026. Read the [Coverage cutoff](#coverage-cutoff) section before you plan your study time.
+> ### Updated for the 7 December 2026 exam guide
+>
+> Anthropic has published [**exam guide version 1.1**](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf), effective **7 December 2026**. It moves to 70 items, reweights the domains, halves Domain 6, and replaces the 38 objectives with 39 named skills.
+>
+> **This book has been revised against it.** The [coverage map](./book/chapters/95-coverage-map.md) is rebuilt on the 39 skills and **all thirty-nine are covered**, with the nine the first edition did not reach written on 30 November 2026. Read the [Coverage cutoff](#coverage-cutoff) section before you plan your study time, because the reweighting should change your reading order.
 
 The editorial position is this: the exam tests decisions, not features. Much of what it asks has no documentation page behind it, because it is asking how an architect behaves and not how Claude behaves. So the book argues each decision to the point where the trade-off is visible, on the theory that reasoning transfers to a question nobody has seen and a memorized answer does not.
 
@@ -138,7 +142,7 @@ The documentation vaults, the pipeline, and the working files are not published.
 
 The chapters were written against **exam guide version 1.0, effective July 2026**: 63 items, 38 objectives, and the seven-domain weights 17/13/19/16/14/14/7. Documentation sources were consulted through August 2026.
 
-Anthropic has since published **version 1.1, effective 7 December 2026**. It changes four things that matter to a candidate:
+Anthropic has since published [**version 1.1, effective 7 December 2026**](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf). It changes four things that matter to a candidate:
 
 - **70 items**, of which 60 are scored and 10 are unscored and not identified, up from 63 all-scored.
 - **Scenario-based multiple-choice** items throughout, where 1.0 also used multiple-response.
@@ -147,7 +151,9 @@ Anthropic has since published **version 1.1, effective 7 December 2026**. It cha
 
 **What this means for reading this book.** The chapters were revised against version 1.1 on 30 November 2026. The [coverage map](./book/chapters/95-coverage-map.md) is rebuilt on the 39 skills and carries a per-skill Coverage column in which **all thirty-nine are covered**; its closing table names the nine skills the first edition did not reach, the eleven new sections written for them, and the chapter each one sits in. The revision added about 13,000 words across chapters 7, 9, 10, 13, 14, 15 and 17 and **changed no chapter numbering**, so every existing link and cross-reference still resolves.
 
-If you are sitting the exam **on or after 7 December 2026**, version 1.1 is your blueprint, and the coverage map rather than the chapter order should drive how you ration your time. Anthropic distributes both guides through the Partner Academy, and the version and effective date are printed in the header of each.
+If you are sitting the exam **on or after 7 December 2026**, version 1.1 is your blueprint, and the coverage map rather than the chapter order should drive how you ration your time.
+
+**Where to read the guide yourself.** Anthropic distributes both versions through the Anthropic Partner Academy, which needs a sign-in, but the PDFs are served publicly from the Academy's content host: [version 1.1, effective 7 December 2026](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf), and [version 1.0, July 2026](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1783542810/Claude+Certified+Architect+%E2%80%93+Professional+Exam+Guide.pdf) for comparison. The version and effective date are printed in the header of each, and every claim this section makes was read from those two files rather than from any summary of them. Anthropic has no public landing page for the program that resolves without a sign-in, so these direct links are the best available citation; if one moves, the Partner Academy is the source of record.
 
 The Claude platform, Claude Code and MCP are under active development, and the model lineup in particular moves faster than any book about it. The text documents behavior as of its writing date. Verify time-sensitive claims against current documentation before relying on them for a production decision or for the exam.
 
