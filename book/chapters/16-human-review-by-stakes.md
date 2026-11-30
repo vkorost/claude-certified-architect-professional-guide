@@ -60,7 +60,7 @@ Claude Code's permission modes are a worked example of exactly this idea, and th
 | **dontAsk** | Only pre-approved tools |
 | **bypassPermissions** | Everything |
 
-Two of these repay attention. `**dontAsk` is not a permissive mode**, despite the name: it runs only what was pre-approved and simply declines to prompt about anything else. And **Manual carries the config value `default**`, which is the kind of naming mismatch a scenario can be built on.
+Two of these repay attention. **`dontAsk` is not a permissive mode**, despite the name: it runs only what was pre-approved and simply declines to prompt about anything else. And **Manual carries the config value `default`**, which is the kind of naming mismatch a scenario can be built on.
 
 Now the part that matters most, because it is the thing modes cannot override.
 
