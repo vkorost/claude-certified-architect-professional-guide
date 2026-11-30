@@ -10,7 +10,7 @@ Put a **bounded choice** in front of them with the **trade-off visible**.
 
 That rules out both directions of the same failure. Deciding on their behalf to accept the impossible target is one. Deciding on their behalf to abandon it is the other. Both **take a decision that belongs to somebody else**, and both do it **silently**.
 
-The same shape appears in estimation. Show the **estimate** and the **assumptions** behind it as **separate things**, so a client can see which assumptions are carrying the figure and which ones, if they moved, would move it. A single figure with the judgement buried inside it cannot be argued with, which sounds like an advantage and is not: the client's only available responses are to accept it or to distrust it.
+The same shape appears in estimation. Show the **estimate** and the **assumptions** behind it as **separate things**, so a client can see which assumptions are carrying the figure and which ones, if they moved, would move it. A single figure with the judgment buried inside it cannot be argued with, which sounds like an advantage and is not: the client's only available responses are to accept it or to distrust it.
 
 ## Reframe the Requirement, Do Not Accept or Refuse It
 
@@ -69,7 +69,7 @@ An SLA is agreed once. Agreement is **maintained in a recurring session**, and w
 
 **A focused agenda**, so attendees can prepare against something and so the session has an end condition other than the clock.
 
-**Decisions and follow-ups written down**, because a decision nobody recorded gets retaken next month by whoever remembers it differently, and both parties will remember it in their own favour without anybody lying.
+**Decisions and follow-ups written down**, because a decision nobody recorded gets retaken next month by whoever remembers it differently, and both parties will remember it in their own favor without anybody lying.
 
 **A named owner and a date** on every follow-up, which is the only one of the four that reliably survives contact with a busy quarter.
 
@@ -85,7 +85,7 @@ Sending it more often does not help. Sending more of it does not help. Adding an
 
 ## The Signal That Reaches a Person
 
-Now the mechanical half, and the documented behaviour that makes it sharp.
+Now the mechanical half, and the documented behavior that makes it sharp.
 
 Name it: the **signal that reaches a person** is the only part of a feedback loop that counts. Everything upstream is plumbing, and plumbing has a documented tendency to lose things quietly.
 
@@ -103,9 +103,9 @@ The **named anti-pattern** is the **loop that reports its own health by staying 
 
 ## Two More Places a Signal Is Owed
 
-**Spend limits** carry a small governance loop with documented behaviour.<sup>[2]</sup> The API returns each member's effective limit together with the **scope level the limit was resolved** from and their period-to-date spend. **Increase requests are raised by members** rather than **through the API**, and resolved through explicit approve and deny endpoints, with **both outcomes terminal** and at **most one request pending per member**.
+**Spend limits** carry a small governance loop with documented behavior.<sup>[2]</sup> The API returns each member's effective limit together with the **scope level the limit was resolved** from and their period-to-date spend. **Increase requests are raised by members** rather than **through the API**, and resolved through explicit approve and deny endpoints, with **both outcomes terminal** and at **most one request pending per member**.
 
-Two details are worth carrying. A **denied request hides the member's request control** for **30 days from resolution**, while an **administrator may still raise the limit** directly at any time. And Anthropic **emails the member** on **approval or denial** by default, with a documented suppression parameter for organisations that notify through their own system, which matters because **two notifications about the same decision** is **worse than one**.
+Two details are worth carrying. A **denied request hides the member's request control** for **30 days from resolution**, while an **administrator may still raise the limit** directly at any time. And Anthropic **emails the member** on **approval or denial** by default, with a documented suppression parameter for organizations that notify through their own system, which matters because **two notifications about the same decision** is **worse than one**.
 
 One measurement caveat sits in the same place: **period-to-date spend** is **informational rather than transactional** and may **read as zero** when the reading is **temporarily unavailable**. A control built to trigger on zero spend will trigger on a missing reading.
 
@@ -122,8 +122,8 @@ One measurement caveat sits in the same place: **period-to-date spend** is **inf
 |---|---|---|
 | A stakeholder expectation cannot be met | Offer a bounded choice with the trade-off visible | Accepting the bar, or abandoning it, both decided for them |
 | An unachievable accuracy bar is stated | Rewrite it as measurable criteria plus error handling sized to each mistake | Tuning a parameter, which leaves the expectation untouched |
-| A target must be revisited | Renegotiate against measured behaviour and how well people currently do it | Arguing from opinion, or unilateral engineering |
-| An estimate is challenged | Show the figure and its assumptions as separate things | A single figure with the judgement buried inside |
+| A target must be revisited | Renegotiate against measured behavior and how well people currently do it | Arguing from opinion, or unilateral engineering |
+| An estimate is challenged | Show the figure and its assumptions as separate things | A single figure with the judgment buried inside |
 | Latency is called an immovable constraint | The tier, how much prompt you send, streaming, batching and how retrieval is built all shift it | Accepting it as a platform property |
 | Scope change must be managed, two practices wanted | Expose the cost when the request arrives, and reset the plan when it is accepted | Absorbing it quietly, or accepting it without moving the plan |
 | An SLA clause is proposed | A quality number on an agreed evaluation set, with a stated remedy | Absolute correctness, or promises about model choice or autonomy |
@@ -159,6 +159,6 @@ The habit worth carrying: for every signal in your design, ask **what happens to
 
 1. Webhook events are delivered only to endpoints subscribed to that event type at the moment the event is emitted, an event emitted while no endpoint is subscribed is never delivered and subscribing later does not backfill it; each endpoint and event receives up to three delivery attempts with jittered exponential backoff between 5 and 120 seconds, after which the event is dropped rather than queued, with no signal that it was lost; an endpoint is automatically disabled with a machine-readable reason after a redirect response, an invalid address, or sustained delivery failures, where the trigger for the last is the uninterrupted duration of failure rather than a delivery count and a single successful response resets the window; events emitted while an endpoint is disabled are not replayed on re-enabling; and ordering is not guaranteed, so state should be driven from the fetched resource, with reconciliation by listing or fetching through the API where every transition must be observed. Anthropic, *Subscribe to webhooks* (Claude Platform Docs, accessed 2026-08-25), [https://platform.claude.com/docs/en/managed-agents/webhooks](https://platform.claude.com/docs/en/managed-agents/webhooks)
 
-2. The Spend Limits API returns each member's effective spend limit together with a field identifying the scope level the limit was resolved from and the member's period-to-date spend; spend limit increase requests are raised by members rather than through the API and are resolved through explicit approve and deny endpoints, with both outcomes terminal and at most one request pending per member; a denied request causes the member's request control to be hidden for 30 days from resolution while an administrator may still raise the limit directly at any time; Anthropic emails the member on approval or denial by default, with a suppression parameter documented for cases where the organisation notifies the member through its own system; and period-to-date spend is documented as informational rather than transactional and may read as zero when the spend reading is temporarily unavailable. Anthropic, *Spend Limits API* (Claude Platform Docs, accessed 2026-08-25), [https://platform.claude.com/docs/en/manage-claude/spend-limits-api](https://platform.claude.com/docs/en/manage-claude/spend-limits-api)
+2. The Spend Limits API returns each member's effective spend limit together with a field identifying the scope level the limit was resolved from and the member's period-to-date spend; spend limit increase requests are raised by members rather than through the API and are resolved through explicit approve and deny endpoints, with both outcomes terminal and at most one request pending per member; a denied request causes the member's request control to be hidden for 30 days from resolution while an administrator may still raise the limit directly at any time; Anthropic emails the member on approval or denial by default, with a suppression parameter documented for cases where the organization notifies the member through its own system; and period-to-date spend is documented as informational rather than transactional and may read as zero when the spend reading is temporarily unavailable. Anthropic, *Spend Limits API* (Claude Platform Docs, accessed 2026-08-25), [https://platform.claude.com/docs/en/manage-claude/spend-limits-api](https://platform.claude.com/docs/en/manage-claude/spend-limits-api)
 
 3. Impacted customers are always notified by email and in the documentation, Anthropic notifies customers with active deployments on models that have upcoming retirements, and customers can access an audit of their own API usage in order to locate any application still calling a deprecated model. Anthropic, *Model deprecations* (Claude Platform Docs, accessed 2026-08-25), [https://platform.claude.com/docs/en/about-claude/model-deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations)

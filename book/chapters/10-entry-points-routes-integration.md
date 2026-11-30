@@ -1,6 +1,6 @@
 # Chapter 10: Entry Points, Routes, and the Integration Layer
 
-**Summary**: *Three questions live here and they carry more exam weight than anything else in the book. Which capabilities an agent should hold and when their definitions load. Where authorisation is actually enforced, as opposed to where it appears to be. And which integration mechanism fits, given who owns the system and whether a live call is needed at run time. Each has a precise answer, and in each case the wrong answers are competent-sounding measures applied one layer too late.*
+**Summary**: *Three questions live here and they carry more exam weight than anything else in the book. Which capabilities an agent should hold and when their definitions load. Where authorization is actually enforced, as opposed to where it appears to be. And which integration mechanism fits, given who owns the system and whether a live call is needed at run time. Each has a precise answer, and in each case the wrong answers are competent-sounding measures applied one layer too late.*
 
 ## Capability Bloat Is a Loading Problem, Not a Count Problem
 
@@ -10,9 +10,9 @@ Should this tool exist at all? A tool stays because you can point at real use of
 
 When should its definition enter the context? This is a different question with a different fix, and it is the one people miss. Definitions can be deferred so they are not sent to the model up front, and loaded when a task needs them.<sup>[1]</sup> That change **drops what you pay per request** without **taking a single capability away**. Nothing is removed. The agent can still do everything it could before.
 
-So when a scenario complains about context cost from a large tool catalogue, ask whether the option you are looking at changes *how many tools exist* or *when their definitions arrive*. The second one is usually the answer, because it is the only one that does not amputate capability to save tokens.
+So when a scenario complains about context cost from a large tool catalog, ask whether the option you are looking at changes *how many tools exist* or *when their definitions arrive*. The second one is usually the answer, because it is the only one that does not amputate capability to save tokens.
 
-There is a third, separate symptom that needs a third answer. When the model picks the **wrong** tool, the fix is neither of the above: it is reducing the **number of near-identical options** the model is asked to **choose between** on any one request. Adding context does not help. Adding per-call work does not help. Swapping in a stronger model does not help, because the catalogue is unchanged and the ambiguity is in the catalogue.
+There is a third, separate symptom that needs a third answer. When the model picks the **wrong** tool, the fix is neither of the above: it is reducing the **number of near-identical options** the model is asked to **choose between** on any one request. Adding context does not help. Adding per-call work does not help. Swapping in a stronger model does not help, because the catalog is unchanged and the ambiguity is in the catalog.
 
 ## Two Changes Fix Tool Ambiguity, and Three Make It Worse
 
@@ -34,7 +34,7 @@ One diagnostic rule saves you from a family of plausible wrong answers.
 
 Everything else named in these scenarios is either presentation-layer or imagined. How a client displays results does not reach the payload. Hidden standing state that the model supposedly carries between sessions does not exist and therefore occupies nothing. If it does **not get converted into request content, it costs no context**, however plausible the mechanism sounds.
 
-## Authorisation Belongs Outside the Model
+## Authorization Belongs Outside the Model
 
 Now the most important idea in this chapter, and the one that decides the most items.
 
@@ -54,7 +54,7 @@ The **named anti-pattern is the prompt as an access control**. It is seductive b
 
 ## Place the Control Where Identity Is Known and Content Can Still Be Withheld
 
-The placement rule follows from the same idea and is worth memorising as a sentence.
+The placement rule follows from the same idea and is worth memorizing as a sentence.
 
 Put the control at the **first moment you know who is asking** and can **still decline to hand anything** over.
 
@@ -100,13 +100,13 @@ Everything else on those lists describes the implementing team, their skills, th
 
 Then the combination that has exactly one answer: when **ownership is spread out**, **capabilities keep changing**, and **several applications consume them**, the only arrangement that survives is **one integration built and maintained by whoever owns the system**, which everybody else simply **calls**. Point-to-point integrations fail that test on all three counts, because twelve consuming teams cannot absorb changes to twelve systems they do not own.
 
-**Agent-to-agent** has its own discriminating property, and it is a trust-boundary one. The correct arrangement keeps **every organisation's agent** as the **only thing that ever touches that organisation's systems**, so what travels between them is negotiation and nothing else. Not tools. Not data. An arrangement where one side publishes its internal tools to the other, or where a third party is trusted with both sides' systems, has moved the boundary rather than crossed it carefully.
+**Agent-to-agent** has its own discriminating property, and it is a trust-boundary one. The correct arrangement keeps **every organization's agent** as the **only thing that ever touches that organization's systems**, so what travels between them is negotiation and nothing else. Not tools. Not data. An arrangement where one side publishes its internal tools to the other, or where a third party is trusted with both sides' systems, has moved the boundary rather than crossed it carefully.
 
 ## MCP: What the Protocol Guarantees, and What It Does Not
 
-The Model Context Protocol is an open protocol connecting language model applications to external data and tools, using JSON-RPC 2.0 messages between hosts that initiate connections, clients inside those hosts, and servers that provide context and capabilities. Servers offer resources, prompts and tools, and the specification compares its role to how the Language Server Protocol standardised language support across editors.<sup>[2]</sup>
+The Model Context Protocol is an open protocol connecting language model applications to external data and tools, using JSON-RPC 2.0 messages between hosts that initiate connections, clients inside those hosts, and servers that provide context and capabilities. Servers offer resources, prompts and tools, and the specification compares its role to how the Language Server Protocol standardized language support across editors.<sup>[2]</sup>
 
-The architecture carries a security property worth knowing exactly, because scenarios are built on it. The **host** controls **connection permissions**, enforces **security policies and consent requirements**, and handles **user authorisation decisions**. And as a stated design principle, servers should **not be able to read the whole conversation** or **see into other servers**, with **full conversation history staying with the host**.<sup>[3]</sup>
+The architecture carries a security property worth knowing exactly, because scenarios are built on it. The **host** controls **connection permissions**, enforces **security policies and consent requirements**, and handles **user authorization decisions**. And as a stated design principle, servers should **not be able to read the whole conversation** or **see into other servers**, with **full conversation history staying with the host**.<sup>[3]</sup>
 
 Two operational facts, both of which change designs:
 
@@ -114,11 +114,11 @@ The **connector is not covered by zero-data-retention arrangements**. Data excha
 
 **Tunnels reach servers inside a private network over an outbound-only connection**, which removes the need to open inbound firewall ports, expose services publicly, or allowlist address ranges at the origin.<sup>[4]</sup> When a scenario frames the choice as "expose it or allowlist us", that is a false pair.
 
-And the governance fact, which is a live risk in any organisation: by default, **any user running Claude Code can connect any MCP server** they choose. Anthropic reviews connectors against its listing criteria before adding them to its directory but does **not security-audit or manage any MCP server**. Administrators can restrict this across a documented range: disabling servers entirely, deploying a fixed managed set users cannot add to, publishing an approved catalogue, or leaving users unrestricted.<sup>[5]</sup>
+And the governance fact, which is a live risk in any organization: by default, **any user running Claude Code can connect any MCP server** they choose. Anthropic reviews connectors against its listing criteria before adding them to its directory but does **not security-audit or manage any MCP server**. Administrators can restrict this across a documented range: disabling servers entirely, deploying a fixed managed set users cannot add to, publishing an approved catalog, or leaving users unrestricted.<sup>[5]</sup>
 
 ## Tokens, Scopes, and the One Explicitly Forbidden Pattern
 
-Authorisation in the specification is optional for implementations, but where it applies the rules are strict.<sup>[6]</sup> HTTP-transport implementations should conform to it, while implementations using standard input and output should take credentials from the environment instead. And the audience rule: servers must **validate that access tokens were issued specifically for them**, must only **accept tokens valid for their own resources**, and must **not accept or transit any others**.
+Authorization in the specification is optional for implementations, but where it applies the rules are strict.<sup>[6]</sup> HTTP-transport implementations should conform to it, while implementations using standard input and output should take credentials from the environment instead. And the audience rule: servers must **validate that access tokens were issued specifically for them**, must only **accept tokens valid for their own resources**, and must **not accept or transit any others**.
 
 That last clause is the foundation for the one pattern the security guidance names as explicitly forbidden.<sup>[7]</sup>
 
@@ -128,7 +128,7 @@ Token passthrough is forbidden. Its documented consequences are worth carrying a
 - Downstream logs show requests appearing to come from a different identity, which destroys attribution exactly when you need it.
 - The server becomes a proxy for exfiltration wherever claims are not validated.
 
-The same document covers the confused deputy problem, and a scope minimisation section whose failure modes are worth naming. Broad up-front scopes expand the blast radius, make revocation disruptive to all workflows at once, and cause consent abandonment, where users stop reading requests they cannot evaluate. It also names scope inflation blindness, where an absence of metrics quietly normalises over-broad requests.
+The same document covers the confused deputy problem, and a scope minimization section whose failure modes are worth naming. Broad up-front scopes expand the blast radius, make revocation disruptive to all workflows at once, and cause consent abandonment, where users stop reading requests they cannot evaluate. It also names scope inflation blindness, where an absence of metrics quietly normalizes over-broad requests.
 
 The recommended mitigation is specific: a **minimal initial scope set, targeted incremental elevation, and logged elevation events**. Note that all three are required. Minimal scopes with no elevation path break the function; elevation without logging removes the evidence.
 
@@ -146,22 +146,22 @@ Two of those rows are the kind of detail that decides an item. A **partner-opera
 
 Finally, the identity mechanics.<sup>[11]</sup> Three authentication methods are documented: API keys, Workload Identity Federation for workloads that already hold a platform-issued identity, and App Attest for iOS and macOS applications distributed to end users. Keys can carry preset or custom expirations, and the guidance is blunt about what that buys: **expiration limits the lifetime of a leaked credential** and is **not a substitute for secret hygiene**.
 
-Workspaces separate projects, environments or teams inside one organisation while keeping billing and administration central, with API keys, members and resource limits assignable per workspace and members able to hold different roles in each.<sup>[12]</sup> When a scenario needs environment separation without organisational separation, that is the mechanism.
+Workspaces separate projects, environments or teams inside one organization while keeping billing and administration central, with API keys, members and resource limits assignable per workspace and members able to hold different roles in each.<sup>[12]</sup> When a scenario needs environment separation without organizational separation, that is the mechanism.
 
 ## How Wrong Answers Are Built on Integration and Access Questions
 - A **control placed after the boundary**. The option filters, redacts or checks entitlement once the data has already been fetched or the secret already embedded. The test: at the moment this control runs, has the **sensitive material already moved**?
-- **Instruction standing in for enforcement**. The option narrows behaviour with a prompt while the underlying permission stays broad. The test: if the model **ignored this instruction entirely**, what could the **request return**?
+- **Instruction standing in for enforcement**. The option narrows behavior with a prompt while the underlying permission stays broad. The test: if the model **ignored this instruction entirely**, what could the **request return**?
 - **Capability removed to save context**. The option deletes tools rather than deferring their definitions. The test: does this reduce what the **agent** can do, or only what is **loaded up front**?
 - A **property of the team offered as a property of the integration**. The test: would this fact **still be true if a different team built** it?
 - **One layer where three are needed**. The test: is there a **single misconfiguration** here that permits an **unreviewed write**?
 
 | When the scenario says | The answer is usually | The trap is usually |
 |---|---|---|
-| A large tool catalogue is consuming context | Defer definitions so they load when a task needs them | Deleting tools, which removes capability to save tokens |
+| A large tool catalog is consuming context | Defer definitions so they load when a task needs them | Deleting tools, which removes capability to save tokens |
 | A tool might be useful someday | Remove it; only real use, by named work or a recurring handoff, earns a place | Keeping it against an imagined use |
 | The model chooses the wrong tool | Cut how many near-identical options it faces per request | More context, more per-call work, or a stronger model |
 | Tools overlap, two answers wanted | Make each remaining boundary explicit and delete genuine duplicates | Adding a tool for the confusing case, post-processing the choice, or replacing schemas with prose |
-| Something is blamed for context cost | Only what the session assembles into the payload before the first turn | Presentation-layer behaviour or imagined standing state |
+| Something is blamed for context cost | Only what the session assembles into the payload before the first turn | Presentation-layer behavior or imagined standing state |
 | A prompt restricts what the model may disclose, while retrieval can reach everything | Enforce the restriction below the model, outside its control | Strengthening the instruction |
 | Access must be limited | A grant sized to the job the agent was given, enforced beyond the model's reach | Over-granting and relying on restraint, or under-granting until the function breaks |
 | You must choose where a control sits | The first moment you know the caller and can still refuse to hand anything over | Post-retrieval filtering or response redaction |
@@ -170,13 +170,13 @@ Workspaces separate projects, environments or teams inside one organisation whil
 | The capability is know-how that fetches nothing at run time | A Skill | MCP, which is more machinery than the job needs |
 | Which factors bear on the integration choice | How many clients will call it, and whether state carries between calls | Team skills, timelines, preferences, or requirements every option meets |
 | Ownership spread out, capabilities changing, many consumers | One integration built by the system's owners and called by all | Point-to-point integrations maintained by consumers |
-| Two organisations' agents must cooperate | Each side's agent alone touches that side's systems; only negotiation travels | Publishing internal tools outward, or trusting a third party with both sides |
+| Two organizations' agents must cooperate | Each side's agent alone touches that side's systems; only negotiation travels | Publishing internal tools outward, or trusting a third party with both sides |
 | Zero data retention is required | The connector route does not qualify | Assuming retention policy follows the rest of the account |
 | A private-network server must be reachable | An outbound-only tunnel | Opening inbound ports or allowlisting address ranges |
 | A token is forwarded to a downstream service | Forbidden; validate audience and issue your own | Passing it through because it works |
 | Broad scopes are requested up front | Minimal initial scope, targeted elevation, logged elevation events | Requesting everything once to avoid interruptions later |
 | Deployment is on a partner platform | Check the partner's own lifecycle schedule | Assuming Claude API retirement dates apply |
-| Environments must be separated inside one organisation | Workspaces, with per-workspace keys, members and limits | A separate organisation, or shared keys with naming conventions |
+| Environments must be separated inside one organization | Workspaces, with per-workspace keys, members and limits | A separate organization, or shared keys with naming conventions |
 
 The habit worth carrying: for every control in a design, ask **what it protects** if the model **does exactly the wrong thing**. Controls that only work when the model behaves are not controls.
 
@@ -184,7 +184,7 @@ The habit worth carrying: for every control in a design, ask **what it protects*
 - Keeping a tool requires **some named piece of work**, or a **handoff that happens on a schedule**. An **imagined future use is not a justification**, and it costs context on every request.
 - **Deferring when tool definitions load** is a different fix from **deleting tools**. Deferral cuts the per-request bill **without removing anything the agent** can do. Deleting tools **removes capability to save tokens**.
 - The model picks the wrong tool because **two entries genuinely cover the same ground**, not because their descriptions run short. Two things fix it: **making each remaining boundary explicit**, and **deleting real duplicates**. Adding a tool, post-processing the choice, or swapping schemas for prose all fail.
-- Context cost comes only from what the session **assembles into the request payload** before the first turn. **Presentation-layer behaviour** and **imagined standing state** reach nothing.
+- Context cost comes only from what the session **assembles into the request payload** before the first turn. **Presentation-layer behavior** and **imagined standing state** reach nothing.
 - Always ask which **layer genuinely settles** what a request is able to hand back. A retrieval path that can reach everyone's data, narrowed only by a prompt, turns a **single lapse in following instructions** into **records leaving the building**, rather than into a bad answer.
 - The right grant is **sized to the job the agent was actually given**, and **enforced somewhere the model cannot reach**. That excludes **over-grants relying on model restraint** and **under-grants that break the stated function**.
 - Put every control at the **first moment you know who is asking** and can **still refuse to hand anything** over. Everything later **scrubs data that already crossed the boundary**. A secret inside the prompt and an entitlement checked after retrieval are **both findings**, because both sit **after the material moved**.
@@ -193,15 +193,15 @@ The habit worth carrying: for every control in a design, ask **what it protects*
 - Only **two of the usual factors** describe the integration rather than its builders: **whether more than one client will use** it, and **whether the exchange carries state between calls**. Team skills, preferences and timelines are **facts about the builders**.
 - **Spread-out ownership**, **capabilities that keep changing**, and **several consuming applications** together force **one integration**, built by **whoever owns the system** and simply called by everybody else, because consuming teams cannot absorb changes to systems they do not own.
 - In agent-to-agent work, **each side's agent** is the **only thing that ever touches that side's systems**, so **negotiation is all that travels** between them, never tools and never data.
-- MCP uses **JSON-RPC 2.0** between **hosts, clients and servers**, servers offering resources, prompts and tools. The **host controls permissions**, security policy, consent and authorisation, and by design servers **cannot read the whole conversation** or **see into other servers**, with full history staying with the host.
+- MCP uses **JSON-RPC 2.0** between **hosts, clients and servers**, servers offering resources, prompts and tools. The **host controls permissions**, security policy, consent and authorization, and by design servers **cannot read the whole conversation** or **see into other servers**, with full history staying with the host.
 - The **connector is not covered by zero-data-retention**, and data exchanged with servers including tool definitions and execution results is **retained under the standard policy**.
 - Tunnels reach private-network servers over an **outbound-only connection**, removing any need to **open inbound ports**, expose services publicly, or allowlist address ranges.
-- By default **any Claude Code user can connect any MCP server**. Anthropic reviews connectors for directory listing but does **not security-audit or manage any server**; administrators can **disable servers**, **deploy a fixed managed set**, **publish an approved catalogue**, or leave users unrestricted.
+- By default **any Claude Code user can connect any MCP server**. Anthropic reviews connectors for directory listing but does **not security-audit or manage any server**; administrators can **disable servers**, **deploy a fixed managed set**, **publish an approved catalog**, or leave users unrestricted.
 - Servers must **validate that a token was issued** for them, accept only tokens valid for their **own resources**, and **never accept or transit others**. **Token passthrough is explicitly forbidden**, and its harms are **circumvented audience controls**, **downstream logs showing the wrong identity**, and the **server acting as an exfiltration proxy**.
 - Broad up-front scopes **expand blast radius**, **make revocation disruptive**, **cause consent abandonment**, and produce **scope inflation blindness** when nothing is measured. The mitigation is **minimal initial scopes**, **targeted incremental elevation**, and **logged elevation events**, all three.
 - **Deployment route** changes the contract. Bedrock runs with **zero operator access** and lacks the current computer and browser tools. Google Cloud puts the **model in the URL and the version in the body**, and partner platforms set their **own deprecation schedules**. Microsoft Foundry picks **Azure or Anthropic infrastructure** at deployment configuration time, and its **deployment name is immutable after creation**.
 - Authentication comes in **three documented forms**: **API keys**, **Workload Identity Federation** for workloads holding a platform-issued identity, and **App Attest** for distributed iOS and macOS apps. **Key expiration limits a leaked credential's lifetime** and does **not replace secret hygiene**.
-- **Workspaces separate projects, environments or teams** within one organisation while **billing and administration stay central**, with keys, members and resource limits assignable per workspace.
+- **Workspaces separate projects, environments or teams** within one organization while **billing and administration stay central**, with keys, members and resource limits assignable per workspace.
 
 ## Endnotes for this chapter
 
@@ -213,7 +213,7 @@ The habit worth carrying: for every control in a design, ask **what it protects*
 
 4. Tunnels are documented as a way to reach servers running inside a private network over an outbound-only connection, removing the need to open inbound firewall ports, expose services publicly, or allowlist Anthropic's address ranges at the origin. Anthropic, *MCP tunnels* (Claude Platform Docs, accessed 2026-08-25), [https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/overview](https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/overview)
 
-5. By default any user running Claude Code can connect any MCP server they choose; Anthropic states that it reviews connectors against its listing criteria before adding them to its directory but does not security-audit or manage any MCP server. Administrators can restrict this across a documented range of patterns, from disabling servers entirely or deploying a fixed managed set users cannot add to, through a published approved catalogue, to leaving users unrestricted. Anthropic, *Control MCP server access for your organization* (Claude Code Docs, accessed 2026-08-25), [https://code.claude.com/docs/en/managed-mcp](https://code.claude.com/docs/en/managed-mcp)
+5. By default any user running Claude Code can connect any MCP server they choose; Anthropic states that it reviews connectors against its listing criteria before adding them to its directory but does not security-audit or manage any MCP server. Administrators can restrict this across a documented range of patterns, from disabling servers entirely or deploying a fixed managed set users cannot add to, through a published approved catalog, to leaving users unrestricted. Anthropic, *Control MCP server access for your organization* (Claude Code Docs, accessed 2026-08-25), [https://code.claude.com/docs/en/managed-mcp](https://code.claude.com/docs/en/managed-mcp)
 
 6. The authorization specification states that authorization is optional for implementations, that HTTP-transport implementations should conform to it while implementations using standard input and output should instead take credentials from the environment, and that servers must validate that access tokens were issued specifically for them as the intended audience, must only accept tokens valid for their own resources, and must not accept or transit any others. Model Context Protocol, *Authorization* (accessed 2026-08-25), [https://modelcontextprotocol.io/specification/draft/basic/authorization](https://modelcontextprotocol.io/specification/draft/basic/authorization)
 

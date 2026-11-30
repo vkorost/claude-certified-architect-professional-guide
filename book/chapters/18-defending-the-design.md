@@ -32,7 +32,7 @@ The **rationale and the criteria**. Why this, judged how. Without it a future re
 
 The **rejected alternatives**. Leave them out and a reader has no way to distinguish a path somebody weighed and rejected from one that never crossed anybody's mind. That distinction is the whole value of the record, and it is exactly what gets cut for brevity.
 
-**Everything else on the usual list is packaging**. A standard template helps people find sections quickly and adds no substance. A distribution routine, a standing meeting, mandatory attendance by senior people: these are organisational routing choices. None of them says anything about whether the document itself sets out reasoning, the basis for judging, or a named owner. A **record built properly** gets through to **people who were nowhere near that meeting**, which is the only readership that still exists a year later.
+**Everything else on the usual list is packaging**. A standard template helps people find sections quickly and adds no substance. A distribution routine, a standing meeting, mandatory attendance by senior people: these are organizational routing choices. None of them says anything about whether the document itself sets out reasoning, the basis for judging, or a named owner. A **record built properly** gets through to **people who were nowhere near that meeting**, which is the only readership that still exists a year later.
 
 The **named anti-pattern** is **deleting the rejected alternatives** to **keep the document short**. It removes precisely the part a future reader needs, and guarantees the team relitigates ground it already covered.
 
@@ -56,7 +56,7 @@ The hardest scenario in this objective. You hold test results that contradict wh
 
 Four responses appear and three of them are failures.
 
-**Proceeding while holding the contrary results** is the quiet override. It substitutes your judgement for the accountable owner's without telling them, and it leaves the organisation badly placed when the discrepancy surfaces, which it will.
+**Proceeding while holding the contrary results** is the quiet override. It substitutes your judgment for the accountable owner's without telling them, and it leaves the organization badly placed when the discrepancy surfaces, which it will.
 
 **Overriding the decision yourself** relocates authority that is not yours. Being right does not transfer accountability.
 
@@ -64,7 +64,7 @@ Four responses appear and three of them are failures.
 
 The correct move is to **put the evidence they are missing** in front of **whoever owns that decision**, and **let them keep owning** it. That is the whole of it. You are responsible for their being informed. You are not responsible for their choosing what you would choose.
 
-That formulation is worth holding precisely, because it is what separates the right answer from two plausible neighbours: one conceals information, the other relocates the authority. The **right answer does neither of those things**, which is what makes it the **right answer**.
+That formulation is worth holding precisely, because it is what separates the right answer from two plausible neighbors: one conceals information, the other relocates the authority. The **right answer does neither of those things**, which is what makes it the **right answer**.
 
 ## How Wrong Answers Are Built on Communication Questions
 - **One audience served, the other abandoned**. The test: after this briefing, can the **sponsor approve** and the **engineers implement**?

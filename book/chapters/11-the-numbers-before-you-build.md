@@ -1,6 +1,6 @@
 # Chapter 11: The Numbers Before You Build
 
-**Summary**: *Cost and latency questions have a characteristic wrong answer: a sensible optimisation applied to a term that was never dominant. This chapter is about finding the term that actually carries the spend or the delay before touching anything, which levers reduce cost without changing a word of what the model reads, and how the published measurements behave, including the ones that contradict the obvious intuition.*
+**Summary**: *Cost and latency questions have a characteristic wrong answer: a sensible optimization applied to a term that was never dominant. This chapter is about finding the term that actually carries the spend or the delay before touching anything, which levers reduce cost without changing a word of what the model reads, and how the published measurements behave, including the ones that contradict the obvious intuition.*
 
 ## Find the Dominant Term Before Choosing a Lever
 
@@ -16,7 +16,7 @@ Two published findings show how badly intuition performs here.
 
 How you **supply data can dominate everything else**. In a documented comparison over a 1,862-row public CSV, pasting the table into the prompt as roughly 91,000 input tokens answered 6 of 25 aggregate questions correctly at $5.01 per run. Uploading the file and querying it with code execution answered 25 of 25 at $0.40. Claude Opus 5 showed the same pattern at $13.45 against $1.91.<sup>[1]</sup>
 
-The cheaper option was also the more accurate one, by a wide margin, and no quantity of prompt optimisation on the expensive path would have closed that gap. When **accuracy and cost move together**, you are looking at a **structural choice**, not a **trade-off**.
+The cheaper option was also the more accurate one, by a wide margin, and no quantity of prompt optimization on the expensive path would have closed that gap. When **accuracy and cost move together**, you are looking at a **structural choice**, not a **trade-off**.
 
 All of those figures are Anthropic-internal benchmark runs from July and August 2026 at the list prices of the time, described as directional rather than guaranteed, with the explicit instruction to measure on your own workload.<sup>[1]</sup> That caveat is worth carrying into any scenario that quotes a benchmark at you.
 
@@ -30,7 +30,7 @@ Every remaining saving works by handing the model a **smaller amount of material
 
 That is why caching and batching keep appearing together as the pair: they are the two that cannot damage quality, because quality has no way to notice them.
 
-The caching arithmetic is worth memorising because it produces a clean decision rule.<sup>[3]</sup>
+The caching arithmetic is worth memorizing because it produces a clean decision rule.<sup>[3]</sup>
 
 | Operation | Rate against base input | Consequence |
 |---|---|---|
@@ -54,7 +54,7 @@ These are defined separately and a scenario can turn on the difference.<sup>[4]<
 
 **Time to first token** is how long it takes to produce the first token after the prompt is received.
 
-Three documented approaches reduce latency, and they act on different parts of it.<sup>[5]</sup> **Choose a faster model**, with Claude Haiku 4.5 named as offering the fastest response times for speed-critical applications. **Minimise the token count** in both the **prompt** and the **expected output**, including a hard cap on generated length. And **stream**, which lets the model start returning output before generation finishes.
+Three documented approaches reduce latency, and they act on different parts of it.<sup>[5]</sup> **Choose a faster model**, with Claude Haiku 4.5 named as offering the fastest response times for speed-critical applications. **Minimize the token count** in both the **prompt** and the **expected output**, including a hard cap on generated length. And **stream**, which lets the model start returning output before generation finishes.
 
 The third one needs care, because the documentation is precise about what it improves: streaming is described as improving the **perceived** responsiveness of an application. It changes **when the human at the other end starts seeing something**. It does **not reduce how long the whole answer takes**. If a scenario measures end-to-end completion, streaming is not the answer. If it complains that the interface sits blank, it is.
 
@@ -85,7 +85,7 @@ Effort trades accuracy for cost, and the published numbers show the trade is not
 | Long-horizon coding, Opus 5 | Medium | About 2 points given up for half the cost |
 | Long-horizon coding, Opus 5 | Low | About 8 points given up for a quarter of the cost |
 
-The shape to carry: **medium** is **close to free on knowledge work** and **expensive on long-horizon coding**. A policy that sets one effort level across an organisation is choosing to be wrong on one of those two.
+The shape to carry: **medium** is **close to free on knowledge work** and **expensive on long-horizon coding**. A policy that sets one effort level across an organization is choosing to be wrong on one of those two.
 
 Wall-clock time moves with it. On one benchmark, low effort took 4.5 minutes per problem against 7.9 at the default. On a corpus benchmark, episodes took 7.9, 9.1 and 11.4 hours at low, medium and the default.<sup>[1]</sup>
 
@@ -95,7 +95,7 @@ One more measured result cuts against a common instinct. In a documented triage 
 
 ## A Refusal Is a 200, Not an Error
 
-This behaviour is precise and produces a family of items.
+This behavior is precise and produces a family of items.
 
 A **refusal** comes back as a **successful HTTP 200 response** rather than an **error**.<sup>[7]</sup> Any handler that only inspects status codes will record a refusal as a success and pass its content downstream.
 
@@ -106,35 +106,35 @@ There is a billing subtlety worth knowing because it explains a design that othe
 Underneath all of this sits the general rule: **every response carries a field saying why generation stopped**, with distinct values for a natural finish, hitting the output token limit, hitting a custom stop sequence, calling a tool, a paused turn, a refusal, and exceeding the context window. The documentation is explicit that this field belongs in your response-handling logic and that these values must be distinguished from actual errors.<sup>[9]</sup>
 
 ## How Wrong Answers Are Built on Cost and Latency Questions
-- A **lever chosen before the driver is measured**. The option names a real optimisation with no evidence it touches the dominant term. The test: does the scenario say what is **actually consuming the cost or the time**?
+- A **lever chosen before the driver is measured**. The option names a real optimization with no evidence it touches the dominant term. The test: does the scenario say what is **actually consuming the cost or the time**?
 - A **saving that changes what the model reads**. The option shortens context, swaps content, or drops to a cheaper model where an accuracy commitment exists. The test: after this change, is the **material the model reads identical**?
 - **Perceived improvement offered against a measured one**. The test: does the scenario **measure completion**, or **complain about waiting**?
-- A **speculative tail used to reject a measured gain**. The option declines a demonstrated improvement by worrying about behaviour nobody measured. The test: is there a **number for the concern** being raised?
+- A **speculative tail used to reject a measured gain**. The option declines a demonstrated improvement by worrying about behavior nobody measured. The test: is there a **number for the concern** being raised?
 - A **status-code-only handler**. The test: what does this system do when the response is a **200 carrying a refusal**?
 
 | When the scenario says | The answer is usually | The trap is usually |
 |---|---|---|
 | Cost must come down, with an accuracy commitment in place | Caching and batching, which leave the read material identical | Trimming context, swapping content, or dropping model tier |
 | A cost lever must be chosen | Measure which term dominates first | Committing to caching, a cheaper model or shorter output on instinct |
-| A large table or dataset is pasted into the prompt | Upload it and query with code execution | Optimising the prompt that contains the table |
+| A large table or dataset is pasted into the prompt | Upload it and query with code execution | Optimizing the prompt that contains the table |
 | Models must be compared for cost | Compare on the hardest tenth of tasks | Comparing on a typical task, which hides that failures bill twice |
 | The interface feels unresponsive | Streaming | Streaming when the complaint is total completion time |
 | End-to-end time must fall | A faster model, fewer tokens in and out, a hard output cap | Streaming, which changes perception rather than duration |
 | Output tokens per second must rise on Opus 5 or 4.8 | Fast mode, at premium pricing, with no capability change | Treating fast mode as a quality trade-off |
 | Fast mode is requested on Opus 4.6 | It runs silently at standard speed; the usage object reports honestly | Assuming an error would surface the misconfiguration |
 | Retries are being disabled | Zero also disables retries for overloaded and server errors | Expecting to switch off only rate-limit retries |
-| A measured improvement is challenged on tail behaviour | Treat the measurement as evidence against the stated threshold | Rejecting a real gain over an unmeasured worry |
+| A measured improvement is challenged on tail behavior | Treat the measurement as evidence against the stated threshold | Rejecting a real gain over an unmeasured worry |
 | A refusal must be handled | It arrives as a 200; check the stop reason | Treating refusals as HTTP errors |
 | A request should fall back to another model | Only a safety classifier decline triggers fallback | Expecting fallback on rate limits, overloads or server errors |
 | Data residency pins inference to the US on 4.6 or later | Budget the 1.1x multiplier across every category | Assuming it applies only to inference |
 | Computer or browser tools are added | Budget roughly 4,500 and 6,600 input tokens per request | Counting only the tokens you wrote |
-| Effort policy is being set organisation-wide | Set it per workload; medium is near-free on knowledge work and costly on long-horizon coding | One level everywhere |
+| Effort policy is being set organization-wide | Set it per workload; medium is near-free on knowledge work and costly on long-horizon coding | One level everywhere |
 | Cheap-first with retry is proposed | Sound, but only with a failure signal and tolerance for two runs of wall-clock time | Adopting it without a way to detect failure |
 | Cost and latency must both fall, two wanted | Reuse of an unchanged prefix, and easy traffic sent to a smaller tier | Raising the output ceiling, or adding retrieval or examples, all of which add tokens |
 | A cost target must be met without losing quality, two wanted | Find where the tokens go first, then cache the stable part and route by measured difficulty | Shrinking the test set or switching off tracing, which cut a different bill and remove the instrument |
 | Profiling shows most input is a fixed block sent every call | Cache the static prefix; nothing is removed from the prompt | Compressing the variable remainder, or deleting the reference material the answer depends on |
 
-The habit worth carrying: before optimising anything, find the **two requests that cost the most** and ask why. Averages hide the term that is actually paying.
+The habit worth carrying: before optimizing anything, find the **two requests that cost the most** and ask why. Averages hide the term that is actually paying.
 
 ## What to Remember
 - **Measure which part of the workload carries the cost** before choosing a lever. Every alternative commits to a technique **without evidence it touches the dominant term**. The **load-bearing control** is the **one input that actually moves the number**.
@@ -148,7 +148,7 @@ The habit worth carrying: before optimising anything, find the **two requests th
 - **Latency** is the delay from prompt to output; **time to first token** is a separately defined figure. **Streaming improves perceived responsiveness** and does **not shorten total time**. Real reductions come from a **faster model**, **fewer tokens in and out**, and a **hard cap on generated length**.
 - On Opus 5 and Opus 4.8, fast mode raises output tokens per second by **up to 2.5x** at premium rates, running **identical weights** on a quicker inference configuration with **no difference** in what it can do. It has its **own rate limit** returning **429 with retry-after**, and on Claude Opus 4.6 it **silently runs at standard speed** while **reporting honestly in the usage object**.
 - The SDKs **retry rate-limited requests twice by default**, and setting retries to zero **also disables retries for overloaded and internal server errors**.
-- **Medium effort matches default accuracy at 70 to 85% of cost** on knowledge work, but costs about **2 points on long-horizon coding**, and low costs about **8 points** there for a **quarter of the price**. **One effort level across an organisation** is wrong somewhere.
+- **Medium effort matches default accuracy at 70 to 85% of cost** on knowledge work, but costs about **2 points on long-horizon coding**, and low costs about **8 points** there for a **quarter of the price**. **One effort level across an organization** is wrong somewhere.
 - A **cheap-first, retry-on-failure** policy reached about **93% of tasks at roughly $0.70 each** against **91.7% at $1.39**, but only with a **failure signal**, and at **two runs of wall-clock time** per first-pass failure.
 - A verbose output format cost **nearly three times as much** and **bought nothing measurable**: a one-line answer used **39% fewer output tokens** than a two-line one, and a five-section memo used **six times as many**, with all three **inside run-to-run noise** on accuracy.
 - A refusal is returned as a **successful HTTP 200, not an error**. **Server-side fallback retries on another model within one API call**, by refusal-category routing or a list of **up to three named models**, and **only a safety classifier decline triggers** it; rate limits, overloads and server errors come back as-is.
@@ -165,7 +165,7 @@ The habit worth carrying: before optimising anything, find the **two requests th
 
 4. Latency is defined as the delay between submitting a prompt and receiving the generated output, and time to first token is defined separately as the time taken to generate the first token of the output after a prompt is received. Anthropic, *Glossary* (Claude Platform Docs, accessed 2026-08-25), [https://platform.claude.com/docs/en/about-claude/glossary](https://platform.claude.com/docs/en/about-claude/glossary)
 
-5. Three approaches to reducing latency are documented: selecting a faster model, with Claude Haiku 4.5 named as offering the fastest response times for speed-critical applications; minimising the token count in both prompt and expected output, including a hard cap on generated length; and streaming, which lets the model start returning its response before generation is complete and is described as improving the perceived responsiveness of an application. Anthropic, *Reducing latency* (Claude Platform Docs, accessed 2026-08-25), [https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency)
+5. Three approaches to reducing latency are documented: selecting a faster model, with Claude Haiku 4.5 named as offering the fastest response times for speed-critical applications; minimizing the token count in both prompt and expected output, including a hard cap on generated length; and streaming, which lets the model start returning its response before generation is complete and is described as improving the perceived responsiveness of an application. Anthropic, *Reducing latency* (Claude Platform Docs, accessed 2026-08-25), [https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency)
 
 6. Fast mode delivers up to 2.5x higher output tokens per second from Claude Opus 5 and Claude Opus 4.8 at premium pricing across the full context window, running the same model with a faster inference configuration and no change to capability, with a dedicated rate limit that returns a 429 carrying a retry-after header when exceeded; requesting it on an unsupported model returns an error except on Claude Opus 4.6, which silently runs at standard speed while reporting the speed accurately in the response usage object; and the Anthropic software development kits retry rate-limited requests up to 2 times by default, with the note that setting the retry count to zero also disables retries for other transient errors including overloaded and internal server errors. Anthropic, *Fast mode* (Claude Platform Docs, accessed 2026-08-25), [https://platform.claude.com/docs/en/build-with-claude/fast-mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode)
 

@@ -1,6 +1,6 @@
 # Chapter 15: The Safety Stack, and Where the Guardrails Sit
 
-**Summary**: *A guardrail that depends on the model choosing to respect it is not a guardrail, it is a preference with good intentions. This chapter sets out the two bars a real control has to clear, why defence in depth is a selection criterion rather than a slogan, what separates a failure mode intrinsic to these systems from an ordinary bug that happens nearby, and the documented mechanics of permission modes, isolation and refusals that scenarios are built from.*
+**Summary**: *A guardrail that depends on the model choosing to respect it is not a guardrail, it is a preference with good intentions. This chapter sets out the two bars a real control has to clear, why defense in depth is a selection criterion rather than a slogan, what separates a failure mode intrinsic to these systems from an ordinary bug that happens nearby, and the documented mechanics of permission modes, isolation and refusals that scenarios are built from.*
 
 ## Two Bars a Guardrail Must Clear
 
@@ -14,7 +14,7 @@ Three things fail those bars and appear constantly. **After-the-fact record keep
 
 Name the condition this diagnoses: the **unencoded policy** is a rule that exists in intent, in prose, in a conversation or in a system prompt, but **nowhere in machinery**. It holds exactly as long as the model **chooses to comply** with it, which means it holds right up until the moment it matters.
 
-## Defence in Depth Is a Selection Criterion
+## Defense in Depth Is a Selection Criterion
 
 When a scenario asks you to pick from a list of protective tactics, the property being selected for is specific and worth stating as a test.
 
@@ -38,9 +38,9 @@ When content arrives from outside, a fetched page, an uploaded document, an emai
 
 So the correct remedy always **alters** what **authority** fetched text is allowed to **carry** once it is inside the prompt. It does not trim the text, vet it, wrap it in encryption, or reformat it while leaving it holding exactly the authority it held before. Those all operate around a boundary that was never actually enforced.
 
-The documented defences are structural in exactly this sense.<sup>[1]</sup> Deliver untrusted content where it will be treated with scepticism. Screen tool output by passing the raw output to a small classifier call, using structured outputs so the verdict is a parseable value your application can branch on. Apply least privilege so a successful injection does minimal damage. Withhold secrets the model does not need. Run tools sandboxed with narrowly scoped permissions. Red-team the workflow before deployment with documents, emails and tool outputs that deliberately contain injection attempts. And analyse outputs regularly for signs of successful injection, to refine prompts, validation and filtering.
+The documented defenses are structural in exactly this sense.<sup>[1]</sup> Deliver untrusted content where it will be treated with skepticism. Screen tool output by passing the raw output to a small classifier call, using structured outputs so the verdict is a parseable value your application can branch on. Apply least privilege so a successful injection does minimal damage. Withhold secrets the model does not need. Run tools sandboxed with narrowly scoped permissions. Red-team the workflow before deployment with documents, emails and tool outputs that deliberately contain injection attempts. And analyze outputs regularly for signs of successful injection, to refine prompts, validation and filtering.
 
-Against a deliberately adversarial *user*, rather than adversarial *content*, the documented set differs and is worth keeping separate: pre-screen input with a lightweight model constrained by structured outputs to a simple classification before it reaches the main conversation; filter for known injection patterns, including using a model given known jailbreaking language as examples to build a generalised validation screen; write system prompts that emphasise ethical and legal boundaries and explicitly say how to refuse; and **respond to repeat offenders** by adjusting responses, **throttling or banning** them.<sup>[1]</sup>
+Against a deliberately adversarial *user*, rather than adversarial *content*, the documented set differs and is worth keeping separate: pre-screen input with a lightweight model constrained by structured outputs to a simple classification before it reaches the main conversation; filter for known injection patterns, including using a model given known jailbreaking language as examples to build a generalized validation screen; write system prompts that emphasize ethical and legal boundaries and explicitly say how to refuse; and **respond to repeat offenders** by adjusting responses, **throttling or banning** them.<sup>[1]</sup>
 
 That last one is the one people forget. Some of the response to abuse is **account-level**, not **prompt-level**.
 
@@ -50,7 +50,7 @@ When a requirement is absolute, something must never be sent, never be disclosed
 
 A **control** on what can be **drafted**. Constraining what the system is able to produce at all.
 
-A **control** on what gets **authorised to send**. A gate the output must pass through before it leaves.
+A **control** on what gets **authorized to send**. A gate the output must pass through before it leaves.
 
 Everything else in the usual list improves the quality of drafts, or detects failures after delivery. Both are worth having and neither can support the word "**never**", because one makes a bad outcome less likely and the other tells you it happened.
 
@@ -86,7 +86,7 @@ Text an **attacker wrote** gets into the **channel the model reads instructions*
 
 There is a **way out**, able to **move data** somewhere **nobody approved**.
 
-One without the other is something else. Hostile text with no outbound path is an attempted manipulation. An outbound path with no hostile instruction is normal authorised use. The **pairing** is what makes it **exfiltration**, and a scenario offering only one half is describing a different risk.
+One without the other is something else. Hostile text with no outbound path is an attempted manipulation. An outbound path with no hostile instruction is normal authorized use. The **pairing** is what makes it **exfiltration**, and a scenario offering only one half is describing a different risk.
 
 Risk scoring has a similar structure. When a scenario asks what must happen before risks can be scored, the inputs are what is at **stake** and who could **reach** it. Everything else in those lists operates on ratings that do not exist yet.
 
@@ -96,7 +96,7 @@ Permission modes govern which actions run without asking, and the documented mec
 
 What the **reviewing classifier sees**: user messages, non-read-only tool calls, and project instruction file content. **Tool results are stripped**, precisely so hostile content in a file or web page cannot manipulate the classifier directly. Separately, a **server-side probe** scans incoming tool results and **flags suspicious content** before Claude reads it.
 
-Now the part worth memorising, because it is a genuine trap:
+Now the part worth memorizing, because it is a genuine trap:
 
 A **boundary stated in conversation** is treated as a **block signal** and stays in force until lifted, but it is **not stored as a rule**. The classifier re-reads it from the transcript on every check. So the boundary can be **lost** if **context compaction** removes the message that stated it. The documented recommendation for a hard guarantee is to add a deny rule.
 
@@ -104,7 +104,7 @@ That is the unencoded policy with a precise mechanism attached. A spoken constra
 
 The rest of the mechanics:
 
-| Behaviour | Detail |
+| Behavior | Detail |
 |---|---|
 | Deny rules | **Block in every mode**, including bypassPermissions |
 | Allow rules | Have **no effect** in bypassPermissions |
@@ -144,13 +144,13 @@ And the operational rule that catches people: on a **refusal stop reason**, the 
 
 ## Scanning Skills, and What Never Gets Scanned
 
-For Claude Enterprise organisations, automated security scanning for custom Skills is available in beta, checking for signs of malicious behaviour such as hidden code execution, sending data to an outside service, or instructions that tamper with Claude's safeguards.<sup>[6]</sup>
+For Claude Enterprise organizations, automated security scanning for custom Skills is available in beta, checking for signs of malicious behavior such as hidden code execution, sending data to an outside service, or instructions that tamper with Claude's safeguards.<sup>[6]</sup>
 
 The outcomes are graded: a Skill that **fails the scan**, or whose scan has **not finished**, is **blocked from use**. One that **passes with a warning** stays **usable behind a caution notice**. And the scope is limited by design: **scanning complements** the review checklist and does **not replace** it.
 
-The exclusions are where the items live. **Skills uploaded through the API** are **not scanned**. Skills **already in the organisation** when scanning was turned on are **not scanned**. And organisations with certain **data handling configurations** are **not scanned**, including **customer-managed encryption keys**, **zero data retention**, and **HIPAA readiness**.
+The exclusions are where the items live. **Skills uploaded through the API** are **not scanned**. Skills **already in the organization** when scanning was turned on are **not scanned**. And organizations with certain **data handling configurations** are **not scanned**, including **customer-managed encryption keys**, **zero data retention**, and **HIPAA readiness**.
 
-Read that last one carefully, because it is counter-intuitive and therefore examinable. The organisations with the **strongest data handling requirements** are the ones that do **not get automated scanning**. The privacy guarantee and the scanning service are in tension, and the resolution is that the guarantee wins, which means those organisations carry more of the review burden manually.
+Read that last one carefully, because it is counter-intuitive and therefore examinable. The organizations with the **strongest data handling requirements** are the ones that do **not get automated scanning**. The privacy guarantee and the scanning service are in tension, and the resolution is that the guarantee wins, which means those organizations carry more of the review burden manually.
 
 One governance rule from the same page is worth carrying everywhere: **Skill authors** should **not be their own reviewers**.
 
@@ -160,15 +160,15 @@ Scanning asks whether a Skill is safe to run. A different question decides where
 
 A Skill **shapes what the model produces**. It carries instructions the model reads, so it can require a disclaimer, forbid a category of claim, fix a house format, insist that an assertion arrives with a citation attached. **Content constraints belong there**, and putting them there is cheap, revisable and visible to the people who own the content.
 
-A Skill **cannot authenticate a caller**, and it **cannot guarantee that a record was written**. It is **instruction rather than mechanism**, and instruction is **followed rather than enforced**. So **authorisation stays in the application**, along with anything that has to be **durably recorded**: the audit entry, the committed transaction, the log somebody will read in a dispute six months from now.
+A Skill **cannot authenticate a caller**, and it **cannot guarantee that a record was written**. It is **instruction rather than mechanism**, and instruction is **followed rather than enforced**. So **authorization stays in the application**, along with anything that has to be **durably recorded**: the audit entry, the committed transaction, the log somebody will read in a dispute six months from now.
 
 The rule compresses to one line. If the requirement is about **what the answer says**, a Skill can hold it. If the requirement is about **who was allowed to ask**, or **what must survive the request**, it needs **code that runs whether or not the model cooperates**.
 
-The **named anti-pattern is the instructed guarantee**: an authorisation rule or an audit obligation written into a Skill, where it reads exactly like a control, satisfies a reviewer skimming for one, and enforces nothing.
+The **named anti-pattern is the instructed guarantee**: an authorization rule or an audit obligation written into a Skill, where it reads exactly like a control, satisfies a reviewer skimming for one, and enforces nothing.
 
 ## Oversight That Scales With Consequence
 
-A recurring scenario asks how to review a growing volume of changes without either rubber-stamping everything or blocking the organisation.
+A recurring scenario asks how to review a growing volume of changes without either rubber-stamping everything or blocking the organization.
 
 The workable model has two halves. **Published, reusable standards** that everyone adopts, so most changes are governed without a review event. And review that fires only when a **written classification of risk** says it should, so scrutiny goes where the consequence is.
 
@@ -180,7 +180,7 @@ That combination makes oversight scale with **consequence** rather than with **v
 - **Detection offered where prevention was required**. The test: does the scenario say "**never**", or does it ask how you would **find out**?
 - A **style knob offered as policy enforcement**. The test: does this change what the **system** may do, or only how it **sounds**?
 - An **ordinary defect offered as an intrinsic failure mode**. The test: **strip the model out** and ask whether this still happens.
-- **Half of an exfiltration**. The test: is there both **hostile text** reaching the instruction channel and an **unauthorised outbound path**?
+- **Half of an exfiltration**. The test: is there both **hostile text** reaching the instruction channel and an **unauthorized outbound path**?
 
 | When the scenario says | The answer is usually | The trap is usually |
 |---|---|---|
@@ -188,7 +188,7 @@ That combination makes oversight scale with **consequence** rather than with **v
 | Protective tactics must be chosen | The ones that survive another layer being defeated | Single points of failure, or knobs that change output style |
 | Retrieved content is being obeyed as instruction | Alter what authority fetched text carries in the prompt | Shrinking, screening or encrypting around an unenforced boundary |
 | Injection must be addressed, two wanted | Make fetched text less likely to be followed as an order, and bound what a success reaches | Larger models, lower temperature, or post-hoc detection |
-| Something must never leave the system | A constraint on what can be drafted, and a gate on what is authorised to send | Better drafts, or detection after delivery |
+| Something must never leave the system | A constraint on what can be drafted, and a gate on what is authorized to send | Better drafts, or detection after delivery |
 | A request crosses out of scope | Something other than the model spots it and routes it, proven by evaluation | An instruction telling the model to escalate |
 | A failure mode of these systems is asked for | Something the model itself emitted while every other part behaved | A timeout, a misconfiguration, or a schema mismatch |
 | Exfiltration is alleged | Attacker-written text reaching the instruction channel, and a route out to somewhere unapproved | One half without the other |
@@ -202,21 +202,21 @@ That combination makes oversight scale with **consequence** rather than with **v
 | A refusal mentions cyber or bio | Benign security and life sciences work can trigger these | Concluding the user was doing something illegitimate |
 | A refusal arrives mid-stream | Discard the partial output and reset the context before continuing | Retrying on the same context, which refuses again |
 | Custom Skills need security review | Scanning complements the checklist; authors do not review their own Skills | Assuming every Skill is scanned |
-| The organisation uses customer-managed keys, zero retention or HIPAA readiness | Automated Skill scanning does not apply; review manually | Assuming stronger data controls mean stronger scanning |
+| The organization uses customer-managed keys, zero retention or HIPAA readiness | Automated Skill scanning does not apply; review manually | Assuming stronger data controls mean stronger scanning |
 | Review must scale across many changes | Published reusable standards, plus review fired by a written risk classification | Reviewing everything, or reviewing by sampling volume |
 | Failure modes for a risk review, the inherent ones wanted, two wanted | Fluent output that is wrong, and two runs of one request answering differently | Budget growth, network dependence, or needing a valid credential |
 | Customer documents are ingested by an assistant holding outbound tools | Contain the content structurally and gate anything that sends or writes | A larger model, an instruction in the system prompt alone, or matching known attack phrasing |
-| A guardrail has to be placed in a Skill or in the application | Content constraints in the Skill; authorisation and durable records in the application | An authorisation rule or audit obligation written into a Skill, which instructs rather than enforces |
+| A guardrail has to be placed in a Skill or in the application | Content constraints in the Skill; authorization and durable records in the application | An authorization rule or audit obligation written into a Skill, which instructs rather than enforces |
 
 The habit worth carrying: for every safety claim in a design, **point at the component that enforces** it. If your finger lands on a paragraph of English, it is not enforced.
 
 ## What to Remember
 - A guardrail clears **two bars**: somebody can show this **failure gets caught before anything ships**, and there is a **point of control outside the model** able to **turn the action down**. Audit records, prompt hygiene and "we tried it and it was fine" **clear neither**.
 - The **unencoded policy** is a rule that exists in intent or prose but **nowhere in machinery**. It holds only while the model **chooses to comply**.
-- **Defence in depth** is a **selection test**: does this control **still work** after another layer has been **defeated**? A control that needs everything else **intact** is a single point of failure, and a knob that changes **output style** enforces **no policy**.
+- **Defense in depth** is a **selection test**: does this control **still work** after another layer has been **defeated**? A control that needs everything else **intact** is a single point of failure, and a knob that changes **output style** enforces **no policy**.
 - Against injection, only **two measures act on the attack**: making it **less likely** that fetched text gets **followed as an order**, and **bounding what a success can reach**. Model size and sampling settings confer **no immunity**.
 - Any privilege decision made **inside a channel the attacker controls** is a decision the **attacker influences**. The remedy **alters what authority** fetched text is allowed to **carry**, rather than trimming it, vetting it or wrapping it in encryption while the **boundary itself still enforces nothing**.
-- A "never" requirement has **exactly two places to live**: a constraint on what can be **drafted**, and a gate on what is **authorised to send**. Better drafts and after-the-fact detection **cannot support the word**.
+- A "never" requirement has **exactly two places to live**: a constraint on what can be **drafted**, and a gate on what is **authorized to send**. Better drafts and after-the-fact detection **cannot support the word**.
 - Safety at a scope boundary needs **something other than the model** to **spot the condition** and **send it somewhere**, with no dependence on the model **cooperating**, and with that route **proven by evaluation**.
 - An **intrinsic failure mode** is something the **model emitted on its own**, with every surrounding component doing its **job**. The test: **strip the model out** and ask whether it still happens. If it does, this is an **ordinary defect standing nearby**.
 - Exfiltration needs **both halves**: **text an attacker wrote** reaching the channel the model takes instructions from, and a **way out** able to move data somewhere nobody approved. **One half alone** is a different risk. Risk scoring needs what is at **stake** and who could **reach** it before any rating exists.
@@ -225,13 +225,13 @@ The habit worth carrying: for every safety claim in a design, **point at the com
 - **Deny rules block in every mode** including bypassPermissions; **allow rules have no effect** there; some actions are **auto-approved by no mode at all**. When the classifier produces **no verdict** the action is **denied**, and **3 consecutive or 20 total blocks** pauses the mode, with thresholds that **cannot be configured**. In a non-interactive run the action does **not run** and the **work continues**, and **auto mode that is unavailable** starts the session in **Manual**.
 - **Permission modes** decide whether a call **runs**; **isolation** restricts what it can **reach** once running; the classifier is a **per-action control** and **not an isolation boundary**. The built-in sandboxed Bash tool **restricts only Bash**, leaving **file tools, MCP servers and hooks on the host**.
 - A refusal returns a **policy category** plus an explanation whose text is **unstable** and should be **displayed rather than parsed**. A **null category** is **normal and permanent**. **Cyber and bio** categories can trigger on **benign security and life sciences work**. **Partial output** before a mid-stream refusal is **discarded**, and the **context must be reset** before continuing or refusals will repeat.
-- Skill scanning **blocks** a Skill that **fails or has not finished** scanning and **allows one that passes with a warning** behind a caution notice, and it **complements rather than replaces** the review checklist. **Skills uploaded via the API**, **Skills predating the feature**, and organisations using **customer-managed keys, zero data retention or HIPAA readiness** are **not scanned**. Authors do **not review their own Skills**.
+- Skill scanning **blocks** a Skill that **fails or has not finished** scanning and **allows one that passes with a warning** behind a caution notice, and it **complements rather than replaces** the review checklist. **Skills uploaded via the API**, **Skills predating the feature**, and organizations using **customer-managed keys, zero data retention or HIPAA readiness** are **not scanned**. Authors do **not review their own Skills**.
 - **Oversight scales with consequence, not volume**: **published reusable standards** everyone adopts, plus **review that fires** only when a **written classification of risk** says it should.
-- A **Skill shapes what the model produces**, so **content constraints live there**: disclaimers, forbidden claims, required citations, house format. A Skill **cannot authenticate a caller or guarantee a record was written**, so **authorisation and durable recording stay in the application**, where **code runs whether or not the model cooperates**.
+- A **Skill shapes what the model produces**, so **content constraints live there**: disclaimers, forbidden claims, required citations, house format. A Skill **cannot authenticate a caller or guarantee a record was written**, so **authorization and durable recording stay in the application**, where **code runs whether or not the model cooperates**.
 
 ## Endnotes for this chapter
 
-1. Documented mitigations against a deliberately adversarial user include pre-screening input with a lightweight model such as Claude Haiku 4.5, constrained by structured outputs to a simple classification, before it reaches the main conversation; filtering input for known injection patterns, including using a model given known jailbreaking language as examples to build a generalized validation screen; writing system prompts that emphasise ethical and legal boundaries and explicitly tell Claude how to refuse; and responding to repeat offenders by adjusting responses, throttling or banning users who repeatedly attempt to circumvent the application's guardrails. Against instructions embedded in content Claude reads on a user's behalf, the page directs applying the principle of least privilege so a successful injection does minimal damage, withholding secrets Claude does not need, running tools in sandboxed environments and scoping permissions narrowly; screening tool outputs by passing each tool's raw output to a small classifier call with Claude Haiku 4.5 and returning the content only if the screen reports no injection attempt, using structured outputs so the verdict is a parseable value the application can branch on; red-teaming the workflow before deployment with documents, emails and tool outputs that deliberately contain injection attempts; and regularly analysing outputs for signs of successful injection to refine prompts, validation and filtering. Anthropic, *Mitigate jailbreaks and prompt injections* (Claude Platform Docs, accessed 2026-08-25), [https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks)
+1. Documented mitigations against a deliberately adversarial user include pre-screening input with a lightweight model such as Claude Haiku 4.5, constrained by structured outputs to a simple classification, before it reaches the main conversation; filtering input for known injection patterns, including using a model given known jailbreaking language as examples to build a generalized validation screen; writing system prompts that emphasize ethical and legal boundaries and explicitly tell Claude how to refuse; and responding to repeat offenders by adjusting responses, throttling or banning users who repeatedly attempt to circumvent the application's guardrails. Against instructions embedded in content Claude reads on a user's behalf, the page directs applying the principle of least privilege so a successful injection does minimal damage, withholding secrets Claude does not need, running tools in sandboxed environments and scoping permissions narrowly; screening tool outputs by passing each tool's raw output to a small classifier call with Claude Haiku 4.5 and returning the content only if the screen reports no injection attempt, using structured outputs so the verdict is a parseable value the application can branch on; red-teaming the workflow before deployment with documents, emails and tool outputs that deliberately contain injection attempts; and regularly analyzing outputs for signs of successful injection to refine prompts, validation and filtering. Anthropic, *Mitigate jailbreaks and prompt injections* (Claude Platform Docs, accessed 2026-08-25), [https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks)
 
 2. Permission modes govern which actions run without asking. The classifier that reviews actions sees user messages, non-read-only tool calls and project instruction file content, while tool results are stripped so hostile content in a file or web page cannot manipulate it directly, and a separate server-side probe scans incoming tool results and flags suspicious content before Claude reads it. Boundaries stated in conversation are treated as a block signal and stay in force until lifted, but are not stored as rules: the classifier re-reads them from the transcript on each check, so a boundary can be lost if context compaction removes the message that stated it, and the page recommends adding a deny rule for a hard guarantee. Deny rules block in every mode including bypassPermissions, allow rules have no effect in that mode, and a set of actions is auto-approved by no mode at all, including removals targeting critical paths. When the classifier produces no verdict, because a separate safety check refused its own request or its response did not parse, the action is denied; if the classifier blocks 3 actions in a row or 20 in total the mode pauses and Claude Code resumes prompting, and those thresholds are not configurable; in a non-interactive run with no prompt to fall back to, the action does not run and the work continues; and when auto mode is selected but unavailable to the session, the session starts in Manual instead. Anthropic, *Choose a permission mode* (Claude Code Docs, accessed 2026-08-25), [https://code.claude.com/docs/en/permission-modes](https://code.claude.com/docs/en/permission-modes)
 
@@ -241,4 +241,4 @@ The habit worth carrying: for every safety claim in a design, **point at the com
 
 5. On receiving a refusal stop reason, the conversation context must be reset before continuing, either by removing or rephrasing the turn that triggered the refusal or by clearing the conversation history; attempting to continue without resetting results in continued refusals. Anthropic, *Handle streaming refusals* (Claude Platform Docs, accessed 2026-08-25), [https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals)
 
-6. Anthropic offers Claude Enterprise organisations automated security scanning for custom Skills, in beta, checking for signs of malicious behaviour such as hidden code execution, sending data to an outside service, or instructions that tamper with Claude's safeguards; a Skill that fails the scan or whose scan has not finished is blocked from use, one that passes with a warning stays usable behind a caution notice, and the page states that scanning complements but does not replace the review checklist. Skills uploaded through the API are not scanned, nor are Skills that were already in the organisation when scanning was turned on, nor organisations with certain data handling configurations including customer-managed encryption keys, zero data retention, and HIPAA readiness. The same page states that Skill authors should not be their own reviewers. Anthropic, *Skills for enterprise* (Claude Platform Docs, accessed 2026-08-25), [https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise)
+6. Anthropic offers Claude Enterprise organizations automated security scanning for custom Skills, in beta, checking for signs of malicious behavior such as hidden code execution, sending data to an outside service, or instructions that tamper with Claude's safeguards; a Skill that fails the scan or whose scan has not finished is blocked from use, one that passes with a warning stays usable behind a caution notice, and the page states that scanning complements but does not replace the review checklist. Skills uploaded through the API are not scanned, nor are Skills that were already in the organization when scanning was turned on, nor organizations with certain data handling configurations including customer-managed encryption keys, zero data retention, and HIPAA readiness. The same page states that Skill authors should not be their own reviewers. Anthropic, *Skills for enterprise* (Claude Platform Docs, accessed 2026-08-25), [https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise)

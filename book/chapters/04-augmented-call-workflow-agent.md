@@ -1,6 +1,6 @@
 # Chapter 4: Augmented Call, Workflow, Agent
 
-**Summary**: *Three architectural patterns, and one question that picks between them. Most of the difficulty here is that the wrong pattern still works, so the cost of choosing badly shows up as unpredictable spend, unauditable behaviour, or flexibility nobody ever uses rather than as a system that fails. This chapter gives you the selecting question, what each pattern actually costs, why decomposition is a structural move rather than a tuning one, and which prompting technique repairs which defect.*
+**Summary**: *Three architectural patterns, and one question that picks between them. Most of the difficulty here is that the wrong pattern still works, so the cost of choosing badly shows up as unpredictable spend, unauditable behavior, or flexibility nobody ever uses rather than as a system that fails. This chapter gives you the selecting question, what each pattern actually costs, why decomposition is a structural move rather than a tuning one, and which prompting technique repairs which defect.*
 
 ## The One Question That Selects the Pattern
 
@@ -24,7 +24,7 @@ The third definition is the precise one and worth holding exactly: an agent **pi
 |---|---|---|---|
 | **Augmented call** | One model call, given tools, retrieval or both | The task is one step and the model needs facts or actions it does not hold | Little visibility into how the answer was reached |
 | **Workflow** | A fixed sequence of calls, each one separately inspectable | The path is settled before any request shows up | Somebody has to define the steps, and steps that never vary still get run |
-| **Agent** | Each next step selected from the last result | Which steps are needed emerges during the task | Cost per request is not predictable, and behaviour is materially harder to audit |
+| **Agent** | Each next step selected from the last result | Which steps are needed emerges during the task | Cost per request is not predictable, and behavior is materially harder to audit |
 
 Anthropic's own guidance lines up with that split and adds useful detail. Explicit prompt chaining, meaning breaking a task into sequential API calls, is recommended where intermediate outputs need inspecting or where a pipeline structure has to be enforced, with each step run as a separate call precisely so it can be logged, evaluated or branched on. The most common chaining pattern is self-correction: produce a draft, review it against criteria, then refine. Subagents are recommended for work that can run in parallel, needs isolated context, or forms genuinely independent workstreams. Direct work is recommended for simple tasks, for sequential operations, and for tasks that have to carry context across steps.<sup>[1]</sup>
 
@@ -78,7 +78,7 @@ Examples are described as among the most reliable ways to steer an output's form
 
 So when a scenario says the format instructions are detailed, explicit and still not being followed, adding a sixth paragraph of instruction is the wrong move and a single complete example is usually the right one.
 
-Chain-of-thought has a sharper boundary and an important negative result. When a technique helps on **one task and not on another**, the honest conclusion is about the **tasks**, not about the **technique**. A task with genuine intermediate reasoning benefits. A task that is essentially recall, extraction or classification has no reasoning to externalise, so asking for reasoning adds tokens, latency and nothing else. That licenses the sensible operational answer, which is to use it on tasks where it earns its tokens and leave it off the ones where it does not. A per-task decision, not a policy.
+Chain-of-thought has a sharper boundary and an important negative result. When a technique helps on **one task and not on another**, the honest conclusion is about the **tasks**, not about the **technique**. A task with genuine intermediate reasoning benefits. A task that is essentially recall, extraction or classification has no reasoning to externalize, so asking for reasoning adds tokens, latency and nothing else. That licenses the sensible operational answer, which is to use it on tasks where it earns its tokens and leave it off the ones where it does not. A per-task decision, not a policy.
 
 The wrong conclusions from a split result are all tempting. That the technique is unreliable. That the prompt needed to be longer. That a bigger model would have fixed both. Each locates the cause somewhere it is not, and each leads to a change that does not help.
 

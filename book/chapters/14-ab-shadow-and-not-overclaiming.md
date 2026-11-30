@@ -24,7 +24,7 @@ The **result is not merely imprecise, it is unattributable**, and no amount of e
 
 What makes it expensive is the disguise. The experiment produces a number, the number has a direction, and a direction feels like a finding. Meanwhile the traffic and the weeks that a clean comparison needed have been spent. A **confounded run costs the same as a good one** and **returns less than none**, because it also leaves behind a belief nobody has grounds for.
 
-Three things that look like flaws in these scenarios are not. **Random assignment** is the mechanism making the arms comparable in the first place, and swapping it for assignment by geography or by any other existing attribute introduces precisely the systematic difference randomisation exists to remove. A **longer run** narrows the interval, and it spans more of the week-to-week movement any real traffic has in it. **Watching cost alongside quality** is what catches a variant that wins by spending more.
+Three things that look like flaws in these scenarios are not. **Random assignment** is the mechanism making the arms comparable in the first place, and swapping it for assignment by geography or by any other existing attribute introduces precisely the systematic difference randomization exists to remove. A **longer run** narrows the interval, and it spans more of the week-to-week movement any real traffic has in it. **Watching cost alongside quality** is what catches a variant that wins by spending more.
 
 The **named anti-pattern is the bundled arm**: several improvements shipped to one variant together, on the reasoning that they are all improvements. They may all be improvements. The run will not tell you.
 
@@ -44,9 +44,9 @@ When a change needs validating, the strongest answers do two things at once, and
 
 Then **limit and monitor whatever exposure you do create**. This is the online half. It ensures that anything the offline suite missed lands on a small population rather than on everybody.
 
-Between them, a regression surfaces either before release or inside a controlled slice, and **never across the whole user base at once**. Options that offer one half without the other fail in recognisable ways: pure offline validation adds no evidence from real traffic, and uncapped exposure adds no protection at all.
+Between them, a regression surfaces either before release or inside a controlled slice, and **never across the whole user base at once**. Options that offer one half without the other fail in recognizable ways: pure offline validation adds no evidence from real traffic, and uncapped exposure adds no protection at all.
 
-There is a further property that separates good online evidence from theatre. **Genuinely new evidence** has to arrive from **inputs your offline suite has never once encountered**. Running production traffic against tests you already passed is not new information, however reassuring the green dashboard is. The point of exposing anything is to encounter inputs nobody anticipated, which is precisely why the exposure has to be capped.
+There is a further property that separates good online evidence from theater. **Genuinely new evidence** has to arrive from **inputs your offline suite has never once encountered**. Running production traffic against tests you already passed is not new information, however reassuring the green dashboard is. The point of exposing anything is to encounter inputs nobody anticipated, which is precisely why the exposure has to be capped.
 
 ## Counters Cannot See a Quality Regression
 
@@ -64,7 +64,7 @@ A specific requirement appears repeatedly and has exactly one kind of answer: ma
 
 Only a control on **what may appear in the output** **binds an answer to its evidence**.
 
-The alternatives all do something real and none of them does this. **Detecting the problem** tells you it happened. **Restricting access** changes what the system can reach, not what it may claim about what it reached. **Sanitising the input** cleans what goes in, and the fabrication happens later.
+The alternatives all do something real and none of them does this. **Detecting the problem** tells you it happened. **Restricting access** changes what the system can reach, not what it may claim about what it reached. **Sanitizing the input** cleans what goes in, and the fabrication happens later.
 
 That is the discriminating question to carry: does this **control act on what the answer is allowed to say**? If it acts anywhere else in the pipeline, it is doing a different job.
 
@@ -80,13 +80,13 @@ From the 4.6 generation onward, IDs use a dateless format, and the documentation
 
 Now the part that resolves the confusing scenarios. **Model weights are fixed** for a given ID, but the **serving infrastructure** around the model is **not**. The request router, the safety classifiers and the sampling logic can all change over time, and an update to any of them can shift what you observe while the **model ID and the weights sit completely unchanged**.<sup>[2]</sup>
 
-So the documented diagnosis: where **unexpected behavioural differences** appear on a **previously stable model ID**, an **infrastructure update** is the most likely cause. Not a silent model swap, which the versioning guarantee rules out. That distinction matters because the two have completely different responses: one is a real change to investigate and possibly re-baseline against, the other is a search for something that did not happen.
+So the documented diagnosis: where **unexpected behavioral differences** appear on a **previously stable model ID**, an **infrastructure update** is the most likely cause. Not a silent model swap, which the versioning guarantee rules out. That distinction matters because the two have completely different responses: one is a real change to investigate and possibly re-baseline against, the other is a search for something that did not happen.
 
 One related planning fact: Anthropic publishes which models are active, deprecated or retired with retirement dates and recommended replacements, and advises **testing thoroughly against replacement models well before the retirement date**, in order to measure the replacement's performance on the tasks that actually matter to you.<sup>[3]</sup> A migration validated on generic capability is not a migration validated on your tasks.
 
 ## What Batch Will Not Accept
 
-Batch is the obvious vehicle for large evaluation and comparison runs, and a small set of parameters are unsupported. Including any of them returns a validation error, and each has a reason worth understanding rather than memorising blindly:<sup>[4]</sup>
+Batch is the obvious vehicle for large evaluation and comparison runs, and a small set of parameters are unsupported. Including any of them returns a validation error, and each has a reason worth understanding rather than memorizing blindly:<sup>[4]</sup>
 
 | Unsupported | Why |
 |---|---|
@@ -95,17 +95,17 @@ Batch is the obvious vehicle for large evaluation and comparison runs, and a sma
 | **Stateful thread parameters** | Batch requests are not stateful |
 | **Cache and context routing hints** | They apply only to synchronous request scheduling |
 
-The pattern across all four: every one of them is a property of **synchronous, stateful, streaming interaction**, and batch is none of those things. If you can see why a parameter belongs to that world, you can predict it will be rejected without having memorised the list.
+The pattern across all four: every one of them is a property of **synchronous, stateful, streaming interaction**, and batch is none of those things. If you can see why a parameter belongs to that world, you can predict it will be rejected without having memorized the list.
 
 ## Checking Output Against Its Source, and Turning One Report Into a Rate
 
 Two diagnosis patterns recur often enough to be worth setting out on their own, and both are about closing the distance between an anecdote and something you can act on.
 
-**Material that is not in the source**. A summariser inserts a detail the document never contained. Anthropic's guidance on this names techniques that operate at two different moments, and the workable answer uses both.<sup>[5]</sup> Ahead of generation: **restrict the model to the supplied documents** and tell it to say so when they do not answer the question, which turns a silent invention into a stated absence. After generation: **check the claims in the output against that same material** automatically, then **route whatever scores badly to a person**. Without that last step the check is decorative: a score nobody routes on changes no output.
+**Material that is not in the source**. A summarizer inserts a detail the document never contained. Anthropic's guidance on this names techniques that operate at two different moments, and the workable answer uses both.<sup>[5]</sup> Ahead of generation: **restrict the model to the supplied documents** and tell it to say so when they do not answer the question, which turns a silent invention into a stated absence. After generation: **check the claims in the output against that same material** automatically, then **route whatever scores badly to a person**. Without that last step the check is decorative: a score nobody routes on changes no output.
 
 Each half alone leaves a hole. Instructions are followed most of the time, which is a different property from always. A check with no route attached notices the problem and ships it anyway.
 
-The distractors here are worth naming because they share a shape: each changes how the model generates without ever comparing the output to the input. **Looser sampling** gives it more room to invent. **Summarising the summary** gives the second pass nothing but the first one output, so an invention travels forward while the prose around it grows tidier. **More output length** is unrelated to whether the writing is anchored, and offers more space for an unsupported claim.
+The distractors here are worth naming because they share a shape: each changes how the model generates without ever comparing the output to the input. **Looser sampling** gives it more room to invent. **Summarizing the summary** gives the second pass nothing but the first one output, so an invention travels forward while the prose around it grows tidier. **More output length** is unrelated to whether the writing is anchored, and offers more space for an unsupported claim.
 
 **One report, and the question of whether it matters**. Somebody flags a single bad output on a system that has run for months. The team wants to know if this is an architecture problem or an unlucky Tuesday.
 
@@ -119,8 +119,8 @@ The **named anti-pattern is the diagnosed anecdote**: a single observation treat
 - A **prerequisite that needs the results**. The option fixes a threshold or a decision against measurements that do not exist yet. The test: could this be **written down before any traffic is served**?
 - **Validation with no new information, or no protection**. The option runs more offline tests, or exposes everybody. The test: does this bring in **inputs the suite has not seen**, and does it **cap who is affected** if it goes wrong?
 - **Operational counters offered against a quality problem**. The test: would this metric have **looked different before the regression**?
-- A **control at the wrong stage of the pipeline**. The option detects, restricts access, or sanitises input where the requirement is that the answer not overclaim. The test: does this constrain what the **output may say**?
-- A **model swap assumed**. The test: did the **model ID change**, or **only the behaviour**?
+- A **control at the wrong stage of the pipeline**. The option detects, restricts access, or sanitizes input where the requirement is that the answer not overclaim. The test: does this constrain what the **output may say**?
+- A **model swap assumed**. The test: did the **model ID change**, or **only the behavior**?
 
 | When the scenario says | The answer is usually | The trap is usually |
 |---|---|---|
@@ -129,16 +129,16 @@ The **named anti-pattern is the diagnosed anecdote**: a single observation treat
 | A change needs validating before rollout | Task-level evidence offline, then capped and monitored exposure | Offline alone, which adds nothing new, or full rollout, which protects nobody |
 | Online evidence is being gathered | It has to arrive from inputs the offline suite never encountered | Replaying tests already passed against production traffic |
 | Answer quality regressed, two diagnostic sources wanted | Whatever shows what the failing requests carried: prompts, retrievals, responses, tool results | Request rate, error rate, latency or throughput, which look identical either side |
-| Responses must not assert unsupported things | A control on what may appear in the output | Detection, access restriction, or input sanitisation |
+| Responses must not assert unsupported things | A control on what may appear in the output | Detection, access restriction, or input sanitization |
 | Hallucination must be detected rather than prevented | Run the prompt several times and compare for inconsistency | Treating a detector as a constraint |
-| Behaviour changed on a stable model ID | An infrastructure update: router, classifiers or sampling logic | Assuming the weights or the model were silently swapped |
+| Behavior changed on a stable model ID | An infrastructure update: router, classifiers or sampling logic | Assuming the weights or the model were silently swapped |
 | A dateless model ID is in use | It is a fixed snapshot; updates ship as a new ID | Treating it as an evergreen pointer to the latest version |
 | A convenience alias is in use | It resolves to the most recent dated snapshot for its minor version | Assuming the pinning guarantee covers aliases |
 | A model is being retired | Test against the replacement on your own tasks, well before the date | Migrating on generic capability claims |
 | A batch job is rejected | Streaming, fast-mode speed, stateful thread and routing hint parameters are unsupported | Assuming any Messages request can be batched unchanged |
 | A new prompt is tested against the current one in production | Change one thing in the arm and nothing else | A model upgrade and deeper retrieval shipped into the same arm alongside it |
 | An agent fails a minority of runs with no pattern in the output | Compare the step-by-step records of failing and passing runs on similar inputs | A larger model, more evaluation cases, or a rerun at different sampling settings |
-| A summariser introduces detail the source never contained | Restrict it to the documents, verify claims against them, and route poor scores to a person | Higher temperature, a second summarising pass, or a longer output allowance |
+| A summarizer introduces detail the source never contained | Restrict it to the documents, verify claims against them, and route poor scores to a person | Higher temperature, a second summarizing pass, or a longer output allowance |
 | One user reports one bad output on a long-running system | Sample recent output to get a rate, and establish whether a control was ever meant to catch it | Withdrawing the service immediately, or recording it as an isolated case |
 
 The habit worth carrying: before running anything, write down **what result would make you abandon the change**. An experiment with no losing outcome is a launch with extra steps.
@@ -149,11 +149,11 @@ The habit worth carrying: before running anything, write down **what result woul
 - **Validate offline first**, then **cap and monitor the exposure you create**, so a regression is caught **either before release or on a small population**, never by the **whole user base at once**. Offline alone **adds no new information**; uncapped rollout **adds no protection**.
 - Genuinely new online evidence arrives from **inputs the offline suite has never once encountered**. Replaying passed tests against production traffic is **reassurance, not evidence**.
 - Only sources showing what the **failing requests actually carried** can diagnose a quality regression: their **prompts, retrieved material, responses and tool results**. **Aggregate operational counters look identical before and after**, because request rate, error rate, latency and throughput have **no relationship to whether answers are right**.
-- Only a control on what may **appear in the output** binds an answer to its evidence. Detecting the problem, restricting access and sanitising input each do something real and **none** of them does this.
+- Only a control on what may **appear in the output** binds an answer to its evidence. Detecting the problem, restricting access and sanitizing input each do something real and **none** of them does this.
 - **Best-of-N verification** runs the same prompt repeatedly and compares outputs, treating **inconsistency as a signal of hallucination**. It is a **detector, not a constraint**, and sits alongside chain-of-thought verification, iterative refinement, and restricting the model to the supplied documents.
 - A model ID is a **pinned version** whose underlying model **stays constant for that ID's lifetime**. The guarantee does **not cover convenience aliases**, which resolve to the **most recent dated snapshot** for their minor version.
 - A dateless ID from 4.6 onward is **not an evergreen pointer**. It is the **canonical ID for that release**, mapped to **one fixed snapshot**, **never updated in place**, and an updated version **ships under a new model ID**.
-- **Weights are fixed for an ID**; the serving infrastructure is **not**. The request router, safety classifiers and sampling logic can change, and an update to any of them can **shift observed behaviour** with the ID and the weights untouched. Unexpected behaviour on a previously stable ID points at an **infrastructure update**, not a silent model swap.
+- **Weights are fixed for an ID**; the serving infrastructure is **not**. The request router, safety classifiers and sampling logic can change, and an update to any of them can **shift observed behavior** with the ID and the weights untouched. Unexpected behavior on a previously stable ID points at an **infrastructure update**, not a silent model swap.
 - **Test against a replacement model well before the retirement date**, on the **tasks that matter** to you. Generic capability claims are **not a migration test**.
 - Batch rejects **streaming**, the **fast-mode speed parameter**, **stateful thread parameters**, and **cache and context routing hints**, all with a **validation error**, because each belongs to **synchronous, stateful or streaming interaction** and **batch is none** of those.
 
@@ -161,10 +161,10 @@ The habit worth carrying: before running anything, write down **what result woul
 
 1. Among the documented techniques for reducing hallucinations is best-of-N verification, which runs Claude through the same prompt multiple times and compares the outputs on the basis that inconsistencies across those outputs can indicate hallucination; the page also lists chain-of-thought verification, iterative refinement, and restricting the model to information in the provided documents rather than its general knowledge. Anthropic, *Reduce hallucinations* (Claude Platform Docs, accessed 2026-08-25), [https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations)
 
-2. Each Claude model ID identifies a pinned version whose underlying model remains constant for the lifetime of that ID, a guarantee that covers model IDs and not the convenience aliases the Claude API accepts for some earlier models, where such an alias resolves to the most recent dated snapshot for its minor version. From the 4.6 generation onward, IDs use a dateless format, and the documentation corrects the common misconception that these behave as evergreen pointers to the latest or best-performing version: the dateless ID is the canonical ID for that release, maps to a single fixed snapshot, is never updated in place, and an updated version ships under a new model ID. Model weights are fixed for a given ID, but the serving infrastructure around the model, including the request router, safety classifiers and sampling logic, can change over time, and infrastructure updates occasionally produce minor differences in observable behaviour even when the model ID and weights have not changed; where unexpected behavioural differences appear on a previously stable model ID, an infrastructure update is named as the most likely cause. Anthropic, *Model IDs and versioning* (Claude Platform Docs, accessed 2026-08-25), [https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions](https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions)
+2. Each Claude model ID identifies a pinned version whose underlying model remains constant for the lifetime of that ID, a guarantee that covers model IDs and not the convenience aliases the Claude API accepts for some earlier models, where such an alias resolves to the most recent dated snapshot for its minor version. From the 4.6 generation onward, IDs use a dateless format, and the documentation corrects the common misconception that these behave as evergreen pointers to the latest or best-performing version: the dateless ID is the canonical ID for that release, maps to a single fixed snapshot, is never updated in place, and an updated version ships under a new model ID. Model weights are fixed for a given ID, but the serving infrastructure around the model, including the request router, safety classifiers and sampling logic, can change over time, and infrastructure updates occasionally produce minor differences in observable behavior even when the model ID and weights have not changed; where unexpected behavioral differences appear on a previously stable model ID, an infrastructure update is named as the most likely cause. Anthropic, *Model IDs and versioning* (Claude Platform Docs, accessed 2026-08-25), [https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions](https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions)
 
 3. Anthropic publishes which models are active, deprecated or retired together with retirement dates and recommended replacements, and advises thorough testing of applications against replacement models well before the retirement date in order to measure the replacement's performance on the relevant tasks. Anthropic, *Model deprecations* (Claude Platform Docs, accessed 2026-08-25), [https://platform.claude.com/docs/en/about-claude/model-deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations)
 
 4. Almost any Messages API request can be included in a batch, but a small number of parameters are unsupported and including any of them returns a validation error: streaming, because batch results are returned as a single file rather than a stream; the fast-mode speed parameter, because it tunes synchronous latency which does not apply to asynchronous processing; the stateful thread parameters, because batch requests are not stateful; and the cache and context routing hints, because they apply only to synchronous request scheduling. Anthropic, *Batch processing* (Claude Platform Docs, accessed 2026-08-25), [https://platform.claude.com/docs/en/build-with-claude/batch-processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing)
 
-5. Techniques for minimising hallucination include allowing Claude to say that it does not know, restricting it to information contained in the provided documents rather than its general knowledge, requiring it to identify the supporting passages before answering, and verifying claims afterwards, with human review used where accuracy is critical. Anthropic, *Reduce hallucinations* (Claude Platform Docs, accessed 2026-08-28), [https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations)
+5. Techniques for minimizing hallucination include allowing Claude to say that it does not know, restricting it to information contained in the provided documents rather than its general knowledge, requiring it to identify the supporting passages before answering, and verifying claims afterwards, with human review used where accuracy is critical. Anthropic, *Reduce hallucinations* (Claude Platform Docs, accessed 2026-08-28), [https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations)

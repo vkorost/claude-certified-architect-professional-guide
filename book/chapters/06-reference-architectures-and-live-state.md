@@ -18,7 +18,7 @@ The **named anti-pattern is single-strategy retrieval on mixed traffic**. It rea
 
 | Data and query shape | What matches it | What breaks it |
 |---|---|---|
-| Exact identifiers, codes, references | Lexical or exact matching, or a direct lookup by key | Embedding, which blurs identifiers into their neighbours |
+| Exact identifiers, codes, references | Lexical or exact matching, or a direct lookup by key | Embedding, which blurs identifiers into their neighbors |
 | Conceptual questions in the user's own words | Semantic similarity over embedded chunks | Exact matching, since the matching words are absent |
 | Both, in the same traffic | Keep both, and route each query to the one that fits | Choosing one and calling it a simplification |
 | Facts that change between indexing and asking | A tool call to the system that owns the fact | Any index, however often it is rebuilt |
@@ -33,7 +33,7 @@ The test is the one from the pattern chapter, pointed at data: how fast does **t
 
 Live state belongs behind a call to the system that owns it. The **system of record** answers **as of now**; an **index** answers **as of whenever**. For a stock level, an account balance, an order status or an entitlement, "as of whenever" is not a degraded answer, it is a false one.
 
-There is a related shape worth recognising. Some corpora are mostly stable with a thin volatile layer: product descriptions that rarely change, prices that change daily. Splitting those, indexing the stable part and looking up the volatile part, is usually right and is invisible if you think of the corpus as one thing.
+There is a related shape worth recognizing. Some corpora are mostly stable with a thin volatile layer: product descriptions that rarely change, prices that change daily. Splitting those, indexing the stable part and looking up the volatile part, is usually right and is invisible if you think of the corpus as one thing.
 
 ## What Grounding Buys, and What It Does Not
 
@@ -47,7 +47,7 @@ One economic note that belongs with this. The Files API is a create-once, use-ma
 
 ## A Handle You Handed Out Can Go Stale Silently
 
-One documented behaviour generalises well past the tool it describes, and it is the cleanest example in the documentation of a live-state hazard.
+One documented behavior generalizes well past the tool it describes, and it is the cleanest example in the documentation of a live-state hazard.
 
 When the model is given element references for a browser tab, those references are scoped to that tab and stay valid only until the tab navigates or its DOM changes materially. Anthropic is explicit that the API cannot detect a stale or unknown reference, so the executor must **return an error result** telling the model the **reference is stale**, and warns against renumbering references already handed out for a tab, because renumbering silently invalidates references the model is still holding.<sup>[3]</sup>
 
@@ -67,7 +67,7 @@ When the **platform cannot detect staleness, your executor is the only thing** t
 
 | When the scenario says | The answer is usually | The trap is usually |
 |---|---|---|
-| Users search by part number, order ID or error code | Exact or lexical matching, or a keyed lookup | Semantic search, which blurs identifiers into their neighbours |
+| Users search by part number, order ID or error code | Exact or lexical matching, or a keyed lookup | Semantic search, which blurs identifiers into their neighbors |
 | Users ask questions in their own words about how something works | Semantic matching over embedded chunks | Keyword search, which misses the vocabulary mismatch entirely |
 | Both kinds of query arrive on the same system | Keep both strategies and route each query to the right one | Choosing one strategy and calling it a simplification |
 | The data changes between indexing and asking | Call the system that owns the fact | Rebuilding the index more often |
@@ -79,7 +79,7 @@ When the **platform cannot detect staleness, your executor is the only thing** t
 The habit worth carrying: for **every fact the system returns, ask when it was true**. Retrieval architectures fail on time far more often than they fail on relevance.
 
 ## What to Remember
-- A corpus usually carries **two query shapes with opposite requirements**. Identifier lookups need **exact matching** because embedding **discards surface form** and blurs one code into its neighbours; conceptual questions need **semantic matching** because the **matching words are not present** in the text. Traffic containing both is answered by **keeping both strategies and routing between** them, never by choosing one.
+- A corpus usually carries **two query shapes with opposite requirements**. Identifier lookups need **exact matching** because embedding **discards surface form** and blurs one code into its neighbors; conceptual questions need **semantic matching** because the **matching words are not present** in the text. Traffic containing both is answered by **keeping both strategies and routing between** them, never by choosing one.
 - **Retrieval applied to live state** is pointing an index at data that **changes faster than the index is rebuilt**, and it produces the worst available output: a **confident, well-sourced, stale answer**. No rebuild cadence repairs it, because the defect is architectural.
 - The system of record answers as of **now**, an index answers as of **whenever**. For stock levels, balances, order status and entitlements, the second is not a degraded answer, it is a **false one**.
 - A corpus that is **mostly stable with a thin volatile layer** should be split, **indexing the stable part** and **looking up the volatile part**.

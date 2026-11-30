@@ -1,6 +1,6 @@
 # Glossary
 
-**Summary**: *Two kinds of entry. The names this book coins for recurring shapes, which exist so you can recognise a pattern in a scenario you have not seen. And the platform terms whose precise definitions decide items, where being approximately right is the same as being wrong. Chapter references point at where each one is argued.*
+**Summary**: *Two kinds of entry. The names this book coins for recurring shapes, which exist so you can recognize a pattern in a scenario you have not seen. And the platform terms whose precise definitions decide items, where being approximately right is the same as being wrong. Chapter references point at where each one is argued.*
 
 ## Names This Book Coins
 
@@ -14,7 +14,7 @@ The **evidence artifact** (ch. 17). A record of one single interaction, holding 
 
 The **failure taxonomy** (ch. 12). The list of distinct ways a system can be wrong, each needing its own detection. Its defining feature here is that almost every entry reads as success to conventional monitoring.
 
-The **feasibility verdict** (ch. 3). A written answer to whether this can be built inside the stated constraints, issued before the build starts. Comes in three flavours and only two ever get issued.
+The **feasibility verdict** (ch. 3). A written answer to whether this can be built inside the stated constraints, issued before the build starts. Comes in three flavors and only two ever get issued.
 
 The **load-bearing control** (ch. 11). The one input that, when changed, actually moves the number you care about. Everything else is a knob you can turn all day.
 
@@ -68,19 +68,19 @@ The **working-memory cliff** (ch. 7). The point where adding context stops helpi
 
 **Cache diagnostics** (ch. 8, 12). Comparison against a previous response id reporting the first point of divergence. Only the earliest is reported, so later ones hide behind it.
 
-**Compaction** (ch. 7). Automatic summarisation of older context near the window limit. Drops all content blocks before the compaction block, triggers at a default of 150,000 input tokens, and custom instructions replace the default prompt entirely.
+**Compaction** (ch. 7). Automatic summarization of older context near the window limit. Drops all content blocks before the compaction block, triggers at a default of 150,000 input tokens, and custom instructions replace the default prompt entirely.
 
-**Constrained decoding** (ch. 8, 13). The mechanism behind structured outputs. Does not guarantee the capitalisation of enum and const values, and breaks on a refusal or on hitting max_tokens.
+**Constrained decoding** (ch. 8, 13). The mechanism behind structured outputs. Does not guarantee the capitalization of enum and const values, and breaks on a refusal or on hitting max_tokens.
 
 **Context awareness** (ch. 7). Injection of the total token budget into every system prompt plus a remaining-capacity update after each tool call. Present on some models and absent on others, unrelated to capability.
 
-**Context editing** (ch. 7). Selective clearing of conversation history. Removes rather than summarises, and clearing tool results invalidates cached prefixes.
+**Context editing** (ch. 7). Selective clearing of conversation history. Removes rather than summarizes, and clearing tool results invalidates cached prefixes.
 
 **Context rot** (ch. 1, 7). Anthropic's name for accuracy and recall degrading as the token count grows.
 
 **Context window** (ch. 7). Working memory rather than storage. Everything counts toward it, including tool definitions and cached prefixes.
 
-**Discernment observation** (ch. 1). A statement about the **output**, the **reasoning that produced it**, or the **system's behaviour**. A caveat about **sample size or study duration** is not one.
+**Discernment observation** (ch. 1). A statement about the **output**, the **reasoning that produced it**, or the **system's behavior**. A caveat about **sample size or study duration** is not one.
 
 **Effort** (ch. 7). Soft guidance on how much of the output allowance goes to thinking, with levels max, xhigh, high, medium and low, where high is the default. Controls how much the model thinks, not how much it says.
 
@@ -112,7 +112,7 @@ The **working-memory cliff** (ch. 7). The point where adding context stops helpi
 
 **Model ID** (ch. 14). A pinned version whose underlying model stays constant for that ID's lifetime. A dateless ID is not an evergreen pointer; updates ship under a new ID.
 
-**Non-functional requirement** (ch. 2). A bound on how a behaviour is delivered, measured in units the subject matter never supplies: latency, availability, cost per transaction, jurisdiction. It reads correctly when moved to an unrelated system, which is the test.
+**Non-functional requirement** (ch. 2). A bound on how a behavior is delivered, measured in units the subject matter never supplies: latency, availability, cost per transaction, jurisdiction. It reads correctly when moved to an unrelated system, which is the test.
 
 **Permission mode** (ch. 15, 16). Which actions run without asking. Manual runs reads only, acceptEdits adds file edits and common filesystem commands, auto runs everything with background checks, dontAsk runs only pre-approved tools, bypassPermissions runs everything. Deny rules survive all of them.
 
@@ -124,11 +124,11 @@ The **working-memory cliff** (ch. 7). The point where adding context stops helpi
 
 **Refusal** (ch. 11, 13, 15). Returned as a successful HTTP 200, not an error. Carries a policy category that may legitimately be null, and the context must be reset before continuing or refusals repeat.
 
-**Regression test** (ch. 13). A test anchored to behaviour that already worked, pinned so a later change cannot quietly remove it. Names the reason a test exists, not the scope it covers, so a regression suite may be built from unit tests, integration tests or both.
+**Regression test** (ch. 13). A test anchored to behavior that already worked, pinned so a later change cannot quietly remove it. Names the reason a test exists, not the scope it covers, so a regression suite may be built from unit tests, integration tests or both.
 
 **Runbook** (ch. 12). The operator's response document: named alerts, triage steps in order, escalation path, rollback procedure, and pointers to the dashboards and logs. Holds the response, never the decision to fire.
 
-**SIEM** (ch. 15, ch. 17). Security information and event management: the system an organisation forwards logs and security events to for correlation, alerting and after-the-fact review. Useful as a record and as an audit destination, including for compliance queries themselves. It observes rather than intervenes, so forwarding to one never satisfies a requirement that something must not happen.
+**SIEM** (ch. 15, ch. 17). Security information and event management: the system an organization forwards logs and security events to for correlation, alerting and after-the-fact review. Useful as a record and as an audit destination, including for compliance queries themselves. It observes rather than intervenes, so forwarding to one never satisfies a requirement that something must not happen.
 
 **Skills** (ch. 8, 21). Versioned packages of instructions, scripts and resources. The body loads only when used. A new version is a complete snapshot, not a delta.
 
@@ -146,7 +146,7 @@ The **working-memory cliff** (ch. 7). The point where adding context stops helpi
 
 **Token passthrough** (ch. 10). Forwarding a received token to a downstream service. Explicitly forbidden: it circumvents audience controls, misattributes identity in logs, and turns the server into an exfiltration proxy.
 
-**Tool search tool** (ch. 9). Searching a large tool catalogue at request time and loading only what a task needs, by regular expression, by natural language against BM25, or by a custom embedding search.
+**Tool search tool** (ch. 9). Searching a large tool catalog at request time and loading only what a task needs, by regular expression, by natural language against BM25, or by a custom embedding search.
 
 **Unit test** (ch. 13). A test anchored to one component in isolation, with everything it depends on stubbed.
 
@@ -154,6 +154,6 @@ The **working-memory cliff** (ch. 7). The point where adding context stops helpi
 
 **Workflow** (ch. 4). A fixed sequence of separately inspectable calls, chosen when the path through the work is settled before any request arrives.
 
-**Workspace** (ch. 10). Separation of projects, environments or teams inside one organisation, with keys, members and resource limits assignable per workspace and central billing.
+**Workspace** (ch. 10). Separation of projects, environments or teams inside one organization, with keys, members and resource limits assignable per workspace and central billing.
 
 **Zero data retention** (ch. 17). Prompts and responses not stored at rest after the response returns. Does not block ineligible features; using one steps outside the arrangement for that data, silently.

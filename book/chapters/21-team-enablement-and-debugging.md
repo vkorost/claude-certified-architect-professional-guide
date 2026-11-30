@@ -1,16 +1,16 @@
 # Chapter 21: Team Enablement and the Debugging Loop
 
-**Summary**: *This domain is small on the blueprint and dense in detail, and almost all of it reduces to two questions. Which layer does this setting belong at, given who is supposed to be able to change it? And what do you observe before you touch anything? Get those two right and the configuration answers fall out; get them wrong and you will either hand every engineer a control the organisation meant to keep, or destroy the evidence that would have told you what broke.*
+**Summary**: *This domain is small on the blueprint and dense in detail, and almost all of it reduces to two questions. Which layer does this setting belong at, given who is supposed to be able to change it? And what do you observe before you touch anything? Get those two right and the configuration answers fall out; get them wrong and you will either hand every engineer a control the organization meant to keep, or destroy the evidence that would have told you what broke.*
 
 ## Put Each Setting at the Layer That Matches Its Audience
 
 Configuration questions are layer questions. The right answer is nearly always the layer seen by exactly the **people meant to see and change** this, and the wrong answers put it one layer too private or one layer too public.
 
-Two placements recur and both are worth memorising as a pair:
+Two placements recur and both are worth memorizing as a pair:
 
-**Organisation-wide enforcement goes above where any individual can reach**. If the point is that nobody may turn it off, it has to live somewhere nobody can write to.
+**Organization-wide enforcement goes above where any individual can reach**. If the point is that nobody may turn it off, it has to live somewhere nobody can write to.
 
-**Team-shared configuration goes inside the versioned repository**. If the point is that everyone working on this codebase gets the same thing, it belongs alongside the code itself, travelling on the same clone and the same pull everybody already runs.
+**Team-shared configuration goes inside the versioned repository**. If the point is that everyone working on this codebase gets the same thing, it belongs alongside the code itself, traveling on the same clone and the same pull everybody already runs.
 
 That second one carries a general principle worth stating on its own. Anything **kept beside the code** travels on **machinery** that is **already proven to reach everybody**. Anything maintained per machine or per user diverges immediately, and nothing tells you it has.
 
@@ -30,7 +30,7 @@ The managed-settings mechanics support this precisely. **Four managed settings s
 
 **Extend but not remove** is the whole governance property in three words.
 
-The same merging behaviour applies more widely: **list keys** such as the **permission allow list** **merge across files** rather than **overriding**.<sup>[1]</sup> A design assuming a local file replaces a list will find it added to one instead.
+The same merging behavior applies more widely: **list keys** such as the **permission allow list** **merge across files** rather than **overriding**.<sup>[1]</sup> A design assuming a local file replaces a list will find it added to one instead.
 
 One trust-related asymmetry belongs here because it is a live security fact. From a committed project settings file, **allow rules, additional directories, declared marketplaces** and most environment values apply only **after each teammate trusts the folder**. **Deny and ask rules apply immediately**.<sup>[1]</sup> Permissive settings wait for trust; restrictive ones do not. That is the correct direction, and it means a **security control** shipped in a repository **works before anybody opts in**, while a **convenience** shipped the same way **does not**.
 
@@ -52,9 +52,9 @@ A recurring requirement: the applicable conventions must reach an engineer **wit
 
 That rules out anything requiring a manual step at the start of a session, because a step repeated by hand every time is a step that will be skipped. The qualifying answer **attaches the instructions** to a place in the **directory tree** and **pulls them in from source control** on its own, so standing in that folder is the whole trigger.
 
-Skills fit the same pattern with a useful economic property: a skill's body **loads only when it is used**, so **long reference material costs almost nothing** until it is needed. They are distributed three documented ways: **committed to a repository**, **shipped inside a plugin**, or **deployed organisation-wide** through **managed settings**.<sup>[5]</sup> Those three map exactly onto the three audiences: this project, this toolset, this organisation.
+Skills fit the same pattern with a useful economic property: a skill's body **loads only when it is used**, so **long reference material costs almost nothing** until it is needed. They are distributed three documented ways: **committed to a repository**, **shipped inside a plugin**, or **deployed organization-wide** through **managed settings**.<sup>[5]</sup> Those three map exactly onto the three audiences: this project, this toolset, this organization.
 
-## Subagents Pay Only When Recurring and Specialised
+## Subagents Pay Only When Recurring and Specialized
 
 Defining a subagent earns its keep only when the work **comes back repeatedly** and needs **handling that differs from the default**. Both conditions, not one.
 
@@ -62,7 +62,7 @@ The reason is economic. What the definition buys you is a narrow prompt, a cut-d
 
 ## Versions That Move Under You
 
-Two documented behaviours produce a specific class of "it worked yesterday" scenario.
+Two documented behaviors produce a specific class of "it worked yesterday" scenario.
 
 A **plugin dependency tracks the latest available version by default**, so an upstream release can change what a plugin depends on with no warning. The documented remedy is a **semantic version range**, holding the dependency at a **tested version** until the **dependent team chooses to move**.<sup>[6]</sup>
 
@@ -98,15 +98,15 @@ A related property decides the review scenarios: what makes a review meaningful 
 
 The same principle has a documented instance in the pull request workflow, and it is worth pinning down because the scenarios reach for it constantly. A team wants machine help on review and wants the decision to stay with a person. Those two wishes are usually presented as a trade, and they are not one.
 
-What the documented behaviour actually does: several agents examine the diff and the code around it, a verification step checks each candidate finding against how the code really behaves so that false positives get filtered out, and the surviving findings are ranked and **posted as comments on the lines they concern**, with a summary alongside them.<sup>[8]</sup> The output is an **input to the human decision**. Nothing in it touches branch protection, so whatever approval the repository already required is still required.
+What the documented behavior actually does: several agents examine the diff and the code around it, a verification step checks each candidate finding against how the code really behaves so that false positives get filtered out, and the surviving findings are ranked and **posted as comments on the lines they concern**, with a summary alongside them.<sup>[8]</sup> The output is an **input to the human decision**. Nothing in it touches branch protection, so whatever approval the repository already required is still required.
 
-That is the shape to recognise, and the wrong options are built by breaking it in one of three places. **Granting the reviewer merge rights** removes the gate. **Turning off branch protection** removes the mechanism that enforces the gate. **Recording a machine approval against the reviewer requirement** keeps the gate and empties it, which is the subtlest of the three and the one most likely to be argued for on the grounds that a check ran.
+That is the shape to recognize, and the wrong options are built by breaking it in one of three places. **Granting the reviewer merge rights** removes the gate. **Turning off branch protection** removes the mechanism that enforces the gate. **Recording a machine approval against the reviewer requirement** keeps the gate and empties it, which is the subtlest of the three and the one most likely to be argued for on the grounds that a check ran.
 
 The **named anti-pattern is the satisfied gate**: a control that still exists on paper, still shows green, and no longer has a person behind it. It is the uninformed approval from chapter 18 with the person removed rather than uninformed, and it fails the same test. Ask what the gate would do differently if the analysis were wrong.
 
 ## Measuring Whether Any of This Helped
 
-Adoption metrics are where enablement programmes go to feel successful, and the exam is precise about what counts.
+Adoption metrics are where enablement programs go to feel successful, and the exam is precise about what counts.
 
 **Two things** together make a signal mean anything: a **result compared against how things stood before**, and a **described mechanism** explaining where the change came from. The number tells you something changed; the account tells you whether the change is attributable to the thing you did.
 
@@ -118,7 +118,7 @@ Two consequences. The number **understates** the tool's involvement, so treating
 
 ## Observe Before You Change
 
-The debugging half has one organising principle and it survives every scenario.
+The debugging half has one organizing principle and it survives every scenario.
 
 Take the **cheapest observation** that **separates the leading hypotheses**, while leaving the **state you are diagnosing intact**.
 
@@ -146,10 +146,10 @@ Most configuration mysteries resolve the moment somebody looks at what the sessi
 | Which settings are active | A status view naming the settings sources, including which managed source applies |
 | Which hooks exist | A hooks listing |
 | Whether a server connected | A server listing with connection status and per-project approval |
-| Whether a customisation is the cause | A safe mode that launches with customisations disabled |
+| Whether a customization is the cause | A safe mode that launches with customizations disabled |
 | Why a server returns no tools | A debug flag, with the error output read from the session's debug log |
 
-Two documented **silent** failures are worth memorising, because neither produces an error and both waste a day:
+Two documented **silent** failures are worth memorizing, because neither produces an error and both waste a day:
 
 A **misspelled tool name in a hook matcher matches nothing**. The hook exists, the configuration is valid, and it never fires.
 
@@ -157,7 +157,7 @@ A **project-scoped server stays disabled** because its **one-time approval promp
 
 ## The Headless Trust Gap
 
-One documented behaviour is a genuine security finding and belongs in every review of automated runs.
+One documented behavior is a genuine security finding and belongs in every review of automated runs.
 
 A **non-interactive run** loads the **same context an interactive session would**, unless **bare mode** is used. Bare mode skips auto-discovery of hooks, skills, custom commands, subagents, plugins, servers and memory files, and is recommended for continuous integration and for scripts that must produce the same result on every machine, precisely because bare mode **never reads a hook** sitting in somebody else's **home directory**, nor a **server declared in the project's own configuration**, so **neither one runs**.<sup>[11]</sup>
 
@@ -176,10 +176,10 @@ The interactive trust gate is a human prompt. **Remove the human and you have re
 | When the scenario says | The answer is usually | The trap is usually |
 |---|---|---|
 | A setting must not be disableable by anyone | A scope higher than anything a single person can edit | An easy way to distribute it to everyone, which is reach, not override |
-| A team must share configuration | Put it beside the code, travelling on the same clone and pull | Per-machine or per-user setup, which diverges silently |
+| A team must share configuration | Put it beside the code, traveling on the same clone and pull | Per-machine or per-user setup, which diverges silently |
 | A convention must apply automatically in a directory | Attach it to that place in the tree and pull it from source control | Anything needing a step at the start of each session |
 | A rule must hold regardless of what the model decides | A pre-tool-use hook, outside the model, permitted to refuse | A memory file, which is context and not enforcement |
-| Developers should not be able to remove an organisational entry | Managed list settings merge, so entries can be extended and not removed | Assuming a local file overrides the list |
+| Developers should not be able to remove an organizational entry | Managed list settings merge, so entries can be extended and not removed | Assuming a local file overrides the list |
 | A security control ships in a repository | Deny and ask rules apply immediately, before anyone trusts the folder | Assuming everything waits for trust |
 | A subagent is proposed | Worth it only when the work recurs and needs non-default handling | A one-off task, or a definition left at generic defaults |
 | Tooling must scale safely, two answers wanted | Propagate a vetted default, and cap what automation may do when it is wrong | Anything that broadens a permission or relaxes a restriction |
@@ -189,7 +189,7 @@ The interactive trust gate is a human prompt. **Remove the human and you have re
 | Adoption must be measured, two wanted | A result against how things stood before, plus a described mechanism | Session counts, message volume, or survey self-report |
 | Lines of code accepted is quoted | An underestimate, an input measure, ignoring rewrites over 20 percent different | Reading it as shipped value or as an upper bound |
 | Two engineers on the same commit behave differently | Plugin dependencies track latest by default; pin a version range | Looking for the difference in the repository |
-| A session changes behaviour partway through | Background update checks run with a random delay of up to ten minutes | Assuming versions are fixed for the session |
+| A session changes behavior partway through | Background update checks run with a random delay of up to ten minutes | Assuming versions are fixed for the session |
 | Access is denied and the work is blocked | Diagnose whether it is intentional policy or misconfiguration first | Widening access, which destroys the distinction |
 | Two next steps are wanted in a live incident | The two that only look, leaving the system alone | Anything that perturbs, discards state, or hands it on |
 | Something must be escalated | Whatever distinguishes failing runs from working ones, and candidates ordered by test cost | A description of the symptom and a request for ideas |
@@ -197,13 +197,13 @@ The interactive trust gate is a human prompt. **Remove the human and you have re
 | A project server is not connected | Its one-time approval prompt may have been dismissed | Debugging the server itself |
 | A pipeline runs Claude Code non-interactively | Use bare mode; otherwise hooks and servers from untrusted code run with no prompt | Assuming the trust gate applies without a human |
 | Machine help is wanted on review without losing human approval | Findings posted as comments on the lines concerned, with the merge gate untouched | Granting merge rights, disabling branch protection, or recording a machine approval against the requirement |
-| User scope versus other scopes, two wanted | Preferences belonging to one person that should follow them into every project | An organisation-wide policy, a server definition shared by one repository, or credential storage |
+| User scope versus other scopes, two wanted | Preferences belonging to one person that should follow them into every project | An organization-wide policy, a server definition shared by one repository, or credential storage |
 | Engineers re-explain the same project context in every session | A project context file committed to the repository and picked up when a session opens | Performing the same manual step faster, or deleting the conventions so there is nothing to explain |
 
 The habit worth carrying: **before changing a configuration, look at what actually loaded**. Most of these scenarios are somebody debugging a file that was never read.
 
 ## What to Remember
-- Put each setting at the **layer seen by exactly the people meant to change** it. **Organisation-wide enforcement sits above where any individual can reach**; **team-shared configuration sits beside the code**, travelling on the same clone and pull everybody already runs. Per-machine and per-user copies **diverge silently**.
+- Put each setting at the **layer seen by exactly the people meant to change** it. **Organization-wide enforcement sits above where any individual can reach**; **team-shared configuration sits beside the code**, traveling on the same clone and pull everybody already runs. Per-machine and per-user copies **diverge silently**.
 - Precedence, highest first: **managed settings**, **command line arguments**, **project local settings**, **shared project settings**, **user settings**. Installing Claude Code **creates no settings file**.
 - **Reach and non-overridability** are different properties. Easy distribution to every engineer says nothing about **whether any of them can turn it off**. Only a scope placed **higher than anything a single person can edit** satisfies "cannot be disabled".
 - **Four managed settings sources** are checked in **priority order** and the **first delivering at least one policy key applies**. **Array settings merge across sources**, so developers can **extend managed lists but not remove** from them. List keys such as the allow list **merge rather than override**.
@@ -235,16 +235,16 @@ The habit worth carrying: **before changing a configuration, look at what actual
 
 4. Hooks are user-defined shell commands run at fixed points in the lifecycle, which the documentation describes as giving deterministic control so that certain actions always happen rather than relying on the model to choose to run them. Anthropic, *Automate actions with hooks* (Claude Code Docs, accessed 2026-08-25), [https://code.claude.com/docs/en/hooks-guide](https://code.claude.com/docs/en/hooks-guide)
 
-5. A skill's body loads only when it is used, so long reference material costs almost nothing until it is needed; skills are distributed by committing them to a repository, by shipping them inside a plugin, or by deploying them organisation-wide through managed settings. Anthropic, *Extend Claude with skills* (Claude Code Docs, accessed 2026-08-25), [https://code.claude.com/docs/en/skills](https://code.claude.com/docs/en/skills)
+5. A skill's body loads only when it is used, so long reference material costs almost nothing until it is needed; skills are distributed by committing them to a repository, by shipping them inside a plugin, or by deploying them organization-wide through managed settings. Anthropic, *Extend Claude with skills* (Claude Code Docs, accessed 2026-08-25), [https://code.claude.com/docs/en/skills](https://code.claude.com/docs/en/skills)
 
 6. By default a plugin dependency tracks the latest available version, so an upstream release can change the dependency under a plugin without warning; the page works through two internal teams where a tagged release moves every engineer's copy and breaks the dependent plugin, and offers a semantic version range as the constraint that holds a dependency at a tested version until the dependent team chooses to move. Anthropic, *Constrain plugin dependency versions* (Claude Code Docs, accessed 2026-08-25), [https://code.claude.com/docs/en/plugin-dependencies](https://code.claude.com/docs/en/plugin-dependencies)
 
 7. Claude Code checks for marketplace and plugin updates in the background after a session starts, with a random delay of up to ten minutes, and the running session keeps the versions it loaded at launch until the plugins are reloaded or the next session begins. Anthropic, *Discover and install prebuilt plugins through marketplaces* (Claude Code Docs, accessed 2026-08-25), [https://code.claude.com/docs/en/discover-plugins](https://code.claude.com/docs/en/discover-plugins)
 
-8. When a review runs, multiple agents analyse the diff and the surrounding code in parallel, a verification step checks candidate findings against actual code behaviour to filter out false positives, and the results are deduplicated, ranked by severity and posted as inline comments on the specific lines where issues were found, with a summary in the review body. Anthropic, *Code Review* (Claude Code Docs, accessed 2026-08-28), [https://code.claude.com/docs/en/code-review](https://code.claude.com/docs/en/code-review)
+8. When a review runs, multiple agents analyze the diff and the surrounding code in parallel, a verification step checks candidate findings against actual code behavior to filter out false positives, and the results are deduplicated, ranked by severity and posted as inline comments on the specific lines where issues were found, with a summary in the review body. Anthropic, *Code Review* (Claude Code Docs, accessed 2026-08-28), [https://code.claude.com/docs/en/code-review](https://code.claude.com/docs/en/code-review)
 
 9. Lines of code accepted counts the lines Claude Code wrote that users accepted in their sessions, excluding rejected suggestions and not tracking subsequent deletions; the contribution metrics are described as deliberately conservative and an underestimate, counting only cases of high confidence in the tool's involvement, and code that developers substantially rewrote, defined as more than 20 percent different, is not attributed. Anthropic, *Track team usage with analytics* (Claude Code Docs, accessed 2026-08-25), [https://code.claude.com/docs/en/analytics](https://code.claude.com/docs/en/analytics)
 
-10. The configuration debugging page documents commands for finding out what actually loaded: a context breakdown listing memory files, skills and the source each custom subagent loaded from; a status view naming the active settings sources including which managed source applies; a hooks listing; a server listing showing connection status and per-project approval; a safe mode that launches with customisations disabled; and a debug flag for a server that connects but returns no tools, whose error output is read from the session's debug log. It also names two silent failures, a misspelled tool name in a hook matcher that matches nothing, and a project-scoped server that stays disabled because its one-time approval prompt was dismissed. Anthropic, *Debug your configuration* (Claude Code Docs, accessed 2026-08-25), [https://code.claude.com/docs/en/debug-your-config](https://code.claude.com/docs/en/debug-your-config)
+10. The configuration debugging page documents commands for finding out what actually loaded: a context breakdown listing memory files, skills and the source each custom subagent loaded from; a status view naming the active settings sources including which managed source applies; a hooks listing; a server listing showing connection status and per-project approval; a safe mode that launches with customizations disabled; and a debug flag for a server that connects but returns no tools, whose error output is read from the session's debug log. It also names two silent failures, a misspelled tool name in a hook matcher that matches nothing, and a project-scoped server that stays disabled because its one-time approval prompt was dismissed. Anthropic, *Debug your configuration* (Claude Code Docs, accessed 2026-08-25), [https://code.claude.com/docs/en/debug-your-config](https://code.claude.com/docs/en/debug-your-config)
 
 11. A non-interactive run loads the same context an interactive session would unless bare mode is used, which skips auto-discovery of hooks, skills, custom commands, subagents, plugins, servers and memory files; the documentation recommends it for continuous integration and scripts that need the same result on every machine, noting that a hook in a teammate's home directory or a server in the project's configuration will not run because bare mode never reads them. Without it, a non-interactive session runs the hooks in a project's settings file and connects the servers it declares even in a folder that has never been trusted, showing no workspace trust dialog and no per-server approval prompt. Anthropic, *Run Claude Code programmatically* (Claude Code Docs, accessed 2026-08-25), [https://code.claude.com/docs/en/headless](https://code.claude.com/docs/en/headless)

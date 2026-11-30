@@ -57,7 +57,7 @@ The **named anti-pattern is instrumentation with no join keys**. Every individua
 
 ## Where Failures Hide
 
-Three documented behaviours put failures somewhere your error handling is not looking.
+Three documented behaviors put failures somewhere your error handling is not looking.
 
 **Errors arrive inside the event stream**. Streaming responses use server-sent events, and the API may send errors within the stream itself. The documented example is an overloaded error, which in a non-streaming context would normally correspond to an HTTP 529.<sup>[1]</sup> A streaming client that only handles **transport-level failures** will **miss errors delivered as events**.
 
@@ -81,11 +81,11 @@ The span hierarchy is documented and worth carrying, because it tells you what a
 
 If a trace does not have that shape, something is not instrumented rather than something is not happening.
 
-One tuning control comes with a stated trade-off: environment variables control metrics cardinality, and **lower cardinality** generally means **better performance and lower storage costs**, at the price of **less granular data** for analysis.<sup>[2]</sup> That is a genuine trade rather than a free optimisation, and the dimensions you drop are exactly the ones you will want during an incident.
+One tuning control comes with a stated trade-off: environment variables control metrics cardinality, and **lower cardinality** generally means **better performance and lower storage costs**, at the price of **less granular data** for analysis.<sup>[2]</sup> That is a genuine trade rather than a free optimization, and the dimensions you drop are exactly the ones you will want during an incident.
 
 ## Choose the Bucket Width for the Question
 
-The organisation usage report returns token consumption grouped and filtered by model, workspace, API key, service tier, context window, inference region and speed, at three bucket widths, each documented for a purpose:<sup>[5]</sup>
+The organization usage report returns token consumption grouped and filtered by model, workspace, API key, service tier, context window, inference region and speed, at three bucket widths, each documented for a purpose:<sup>[5]</sup>
 
 | Width | Documented use |
 |---|---|
@@ -134,7 +134,7 @@ What is **not** in a runbook is anything that decides **whether to fire at all**
 | Refusals are not showing up in alerting | They fire a refusal event; the error event does not fire | Wiring alerts to error events only |
 | A cache miss persists after one fix | Only the earliest divergence is reported; re-run and check again | Assuming one cause because one was reported |
 | Tracing produces nothing | Two environment variables are required, and the SDK emits nothing itself | Assuming a single setting enables it |
-| Cardinality is reduced to save storage | Accept that analysis granularity falls with it | Treating it as a free optimisation |
+| Cardinality is reduced to save storage | Accept that analysis granularity falls with it | Treating it as a free optimization |
 | Real-time monitoring is needed | One-minute buckets | One-day buckets, which are documented for monthly reporting |
 | A runbook has to be filled in | Named alerts, triage steps in order, escalation path, rollback procedure, pointers to dashboards and logs | Thresholds and objectives, which are the inputs that produce the alert |
 
@@ -165,4 +165,4 @@ The habit worth carrying: for every failure mode, name the **field that would ch
 
 4. Telemetry from the Agent SDK is off until an enabling environment variable is set and at least one exporter is chosen; the SDK produces no telemetry of its own and instead passes configuration through to the instrumented command-line process, which records spans around each model request and tool execution and exports directly to the configured collector. Anthropic, *Observability with OpenTelemetry* (Claude Code Docs, accessed 2026-08-25), [https://code.claude.com/docs/en/agent-sdk/observability](https://code.claude.com/docs/en/agent-sdk/observability)
 
-5. The organisation usage report endpoint returns token consumption grouped and filtered by model, workspace, API key, service tier, context window, inference region and speed, at bucket widths of one minute, one hour or one day, with the one-minute width documented for real-time monitoring, the one-hour width for daily patterns and the one-day width for weekly and monthly reports; a separate cost report endpoint returns service-level cost breakdowns in United States dollars. Anthropic, *Usage and Cost API* (Claude Platform Docs, accessed 2026-08-25), [https://platform.claude.com/docs/en/manage-claude/usage-cost-api](https://platform.claude.com/docs/en/manage-claude/usage-cost-api)
+5. The organization usage report endpoint returns token consumption grouped and filtered by model, workspace, API key, service tier, context window, inference region and speed, at bucket widths of one minute, one hour or one day, with the one-minute width documented for real-time monitoring, the one-hour width for daily patterns and the one-day width for weekly and monthly reports; a separate cost report endpoint returns service-level cost breakdowns in United States dollars. Anthropic, *Usage and Cost API* (Claude Platform Docs, accessed 2026-08-25), [https://platform.claude.com/docs/en/manage-claude/usage-cost-api](https://platform.claude.com/docs/en/manage-claude/usage-cost-api)

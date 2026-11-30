@@ -36,7 +36,7 @@ There are exactly three candidates. Assigning work to the wrong one is the most 
 
 | Owner | Give it | Never give it | How it fails |
 |---|---|---|---|
-| Claude | Judgement over unstructured input. Language, ambiguity, anything where a competent person would say "it depends." | Arithmetic that has to reconcile. Anything requiring an identical answer every time. Any fact that lives in a system of record. | Plausibly. It returns a well-formed answer that happens to be wrong, and nothing in the output looks different from a right one. |
+| Claude | Judgment over unstructured input. Language, ambiguity, anything where a competent person would say "it depends." | Arithmetic that has to reconcile. Anything requiring an identical answer every time. Any fact that lives in a system of record. | Plausibly. It returns a well-formed answer that happens to be wrong, and nothing in the output looks different from a right one. |
 | Existing deterministic systems | Calculation, lookup, entitlement, validation, and the authoritative value of every owned fact. | Interpretation of anything a person wrote in free text. | Loudly. It throws, times out, or returns an error code. Somebody finds out. |
 | Humans | Decisions somebody has to be accountable for. Exceptions. The cases the design did not anticipate. | Volume. Anything routed to them because the design declined to decide. | Slowly, then all at once. Attention degrades long before throughput does. |
 
@@ -62,7 +62,7 @@ Stakes route work. Confidence does not.
 
 ## Four Named Competencies, and Where Each One Lives in This Book
 
-The delegation boundary has a name outside this book, and so do three of its neighbours. Anthropic's **AI Fluency** framework sets out **four competencies**, known as the **4Ds**, and a scenario will sometimes name one of them and expect you to know which kind of answer it is asking for.
+The delegation boundary has a name outside this book, and so do three of its neighbors. Anthropic's **AI Fluency** framework sets out **four competencies**, known as the **4Ds**, and a scenario will sometimes name one of them and expect you to know which kind of answer it is asking for.
 
 | Competency | What it decides |
 |---|---|
@@ -85,11 +85,11 @@ Two structural facts are worth more than the list.
 
 **Description and Discernment** are **one loop seen from two ends**. Description is you **telling the system what you want**; Discernment is you **judging what came back**. They run as a **cycle** rather than as two separate skills, and that has a consequence you will use: a **Discernment finding usually implies a Description repair**. When a scenario reports that a system produced something unsatisfactory, the fix often sits on the **Description side** even though the observation is a **Discernment one**.
 
-The four also apply across **three ways of working**. In **automation** the system **executes your instructions**. In **augmentation** you and it **work as partners**. In **agency** it **works independently on your behalf**, and you shape its **knowledge and behaviour** rather than its individual actions. Nearly every scenario on this exam is the third. That is why **Delegation and Diligence carry the weight** here: once the system acts on its own, what it may **act** on and who **answers for the result** is the whole job.
+The four also apply across **three ways of working**. In **automation** the system **executes your instructions**. In **augmentation** you and it **work as partners**. In **agency** it **works independently on your behalf**, and you shape its **knowledge and behavior** rather than its individual actions. Nearly every scenario on this exam is the third. That is why **Delegation and Diligence carry the weight** here: once the system acts on its own, what it may **act** on and who **answers for the result** is the whole job.
 
 One rule falls out of the vocabulary and settles several scenarios on its own.
 
-A **Discernment observation** states something about the **output**, the **reasoning that produced it**, or the **system's behaviour**. It is never a complaint about how a **study was run**.
+A **Discernment observation** states something about the **output**, the **reasoning that produced it**, or the **system's behavior**. It is never a complaint about how a **study was run**.
 
 Sample size, response rates, pilot duration, whether the right people were surveyed: those are **research-design caveats**. They hold for nearly any pilot, they can be raised **without knowing anything about the system** in front of you, and raising one is **not discernment**. It is **changing the subject**. Two questions separate them. Could this have been **written before seeing any result**? If yes, it is a caveat. Does it name **something the system produced**, or **something it failed to consider**? If yes, it is **Discernment**.
 
@@ -117,7 +117,7 @@ Design the loop before you build the demo. The demo will never ask for it, which
 Wrong answers on this material are not stupid. Almost every one of them describes something a
 competent architect would actually do, which is why it survives a first read and why elimination
 by obvious-nonsense does not work here. What makes it wrong is a single assumption underneath it,
-and there are only four assumptions worth memorising.
+and there are only four assumptions worth memorizing.
 
 - **Improvement mistaken for guarantee**. The option does something that raises the chance of a
   correct result and is offered as making the result certain. Rewording instructions, showing
@@ -128,9 +128,9 @@ and there are only four assumptions worth memorising.
   answers when the scenario asks how anyone finds out, and wrong when it asks how the damage is
   avoided. Read which of the two was asked.
 - **Restructuring mistaken for reassignment**. The option rearranges the work without changing who
-  owns it. Chaining two stages still leaves the judgement in the same place. If a step is wrong
+  owns it. Chaining two stages still leaves the judgment in the same place. If a step is wrong
   because the model holds a fact it cannot hold, no arrangement of steps repairs it.
-- **Reversibility misjudged**. The option treats an act that leaves the organisation as though it
+- **Reversibility misjudged**. The option treats an act that leaves the organization as though it
   could be corrected internally, or spends a person on something that could be undone in a minute.
   Whether an outcome can be withdrawn beats how large it is, every time.
 
@@ -143,7 +143,7 @@ on what industry it is set in.
 | The same input must always produce the same result | Move that decision into a deterministic component beside the model | Prompt wording, lower temperature, or repeated sampling, all offered as making output repeat |
 | A fact belongs to the company: pricing, entitlement, a policy exception, a balance | Hand the fact to the model from the system that owns it | Any option that has the model recall it, however well instructed |
 | Free text a person wrote, needing interpretation | The model owns that step | Routing it to a rule or a person out of caution, which is the same misassignment in the other direction |
-| An action that leaves the organisation and cannot be recalled | A person decides, before it goes | Volume-based or amount-based routing, which sends the reversible large thing to review and lets the irreversible small one through |
+| An action that leaves the organization and cannot be recalled | A person decides, before it goes | Volume-based or amount-based routing, which sends the reversible large thing to review and lets the irreversible small one through |
 | Nobody has noticed a problem yet, and the design is asked to be safe | Build the loop that makes wrongness visible to a named person | Observability, dashboards or logging offered as though a place to look were the same as somebody looking |
 | Several options are each individually sensible and the format wants more than one | Take only the ones that change the outcome, and say what each one changes | The next-most-reasonable good practice, which is the standard fourth option in a set of three |
 
@@ -154,7 +154,7 @@ The wrong one almost always needs something the scenario never said.
 ## What to Remember
 
 - An **accuracy percentage** is not a design input until you have **counted the errors and attributed** them. Convert every percentage into a number of cases, then ask which cases.
-- **Three owners**: **Claude for judgement over ambiguity**, **deterministic systems for facts and calculation**, **people for accountable decisions**. Most design defects you will be shown are a **fact held by the wrong owner**.
+- **Three owners**: **Claude for judgment over ambiguity**, **deterministic systems for facts and calculation**, **people for accountable decisions**. Most design defects you will be shown are a **fact held by the wrong owner**.
 - **Claude fails plausibly**: a wrong answer is well formed, raises no error, and looks in every log exactly like a right one. **Deterministic systems fail loudly, people fail slowly**, and the monitoring you already own was built for those two.
 - **Non-determinism is a given, even at temperature 0**: identical input is not guaranteed to return identical output. "The same case must always get the same answer" is therefore a **requirement on a deterministic component**, not on the model, and that component belongs in the drawing.
 - Place the **delegation boundary**, the line between work handed to the model and work kept under deterministic or human control, with three questions: what the **wrongness costs while nobody notices** it, whether the **outcome can be undone**, and whose **name** is on it. **Stakes route work, not confidence**.

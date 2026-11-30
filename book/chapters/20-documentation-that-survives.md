@@ -6,7 +6,7 @@
 
 Any serious document about a system serves three people, and each needs something the others do not.
 
-The **implementer** has to build it. What they need is what to build: the exact contracts, the interfaces, the settings, the behaviour under each condition.
+The **implementer** has to build it. What they need is what to build: the exact contracts, the interfaces, the settings, the behavior under each condition.
 
 The **operator** has to run it after it exists, and diagnose it when it misbehaves. What they need is procedure: how to check whether it is healthy, what to do when it is not, what each failure looks like.
 
@@ -36,7 +36,7 @@ Four properties, and the fourth is the one people leave out.
 
 **Dated**. Because the question is never simply "why this?" It is "why this, given what was known then?"
 
-**Attributed**. So a reader knows whose judgement it was and can weigh it, or ask them.
+**Attributed**. So a reader knows whose judgment it was and can weigh it, or ask them.
 
 **Carrying the rejected alternatives**. Auditability means rebuilding how somebody was thinking on the **day they decided**, rather than simply learning which way it went.
 
@@ -54,11 +54,11 @@ A **way to find out whether a change broke anything**. Something the new team ca
 
 Why the **thing is shaped the way** it is. Why these components and not some other set. Without it the new team's first significant change fights a constraint they cannot see, and they will conclude the original design was stupid, which is the standard prelude to reintroducing a bug somebody already fixed.
 
-Three things get offered instead, and each fails in a recognisable way:
+Three things get offered instead, and each fails in a recognizable way:
 
 | Offered instead | Why it fails |
 |---|---|
-| A **dependency on people** | "Ask the original team" is not a transfer. It is the absence of one, formalised |
+| A **dependency on people** | "Ask the original team" is not a transfer. It is the absence of one, formalized |
 | **Undistilled raw material** | Ticket histories, chat logs, meeting recordings. The information may be in there; the answer is not, and finding it costs more than asking |
 | A **fact that expires** | Current configuration values, present-day thresholds, this quarter's volumes. True today, misleading in six months, and nothing in the document says which |
 
@@ -82,7 +82,7 @@ Read the competing lists by **what they leave out** rather than by what they con
 
 **Slides without contracts** serve the meeting the design ended with rather than the team the design is going to. **Source code alone** carries the what and not the why, which satisfies the implementer and abandons the other two readers entirely. And a **walkthrough on the day** is this chapter's named anti-pattern arriving as a deliverable: it hands over a person's availability instead of a document.
 
-The same inventory answers the neighbouring question about how deep an implementation guide should go. A team that will **build the thing and then keep it running** owes both halves: **component responsibilities and the contracts between them**, **the dominant flows**, **configuration parameters with their defaults**, and **the runbooks for the operating period**. Deferring flows or runbooks to the delivery team's own documentation is choosing which of their two jobs to leave unwritten.
+The same inventory answers the neighboring question about how deep an implementation guide should go. A team that will **build the thing and then keep it running** owes both halves: **component responsibilities and the contracts between them**, **the dominant flows**, **configuration parameters with their defaults**, and **the runbooks for the operating period**. Deferring flows or runbooks to the delivery team's own documentation is choosing which of their two jobs to leave unwritten.
 
 ## How Wrong Answers Are Built on Documentation Questions
 - A **channel offered where an answer was required**. The test: does this **eliminate the question**, or **route** it?

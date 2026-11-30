@@ -1,6 +1,6 @@
 # Chapter 16: Human Review by Stakes, Not by Volume
 
-**Summary**: *Every organisation that adds human review to an automated system eventually discovers the same thing: reviewing by volume is unaffordable, and reviewing by convenience is unsafe. The axis that works is what actually goes wrong when a decision is wrong. This chapter covers how to route review by consequence rather than by size or timing, why the triggers have to be fixed before anyone sees a case, and the documented approval machinery that turns a policy into an actual gate.*
+**Summary**: *Every organization that adds human review to an automated system eventually discovers the same thing: reviewing by volume is unaffordable, and reviewing by convenience is unsafe. The axis that works is what actually goes wrong when a decision is wrong. This chapter covers how to route review by consequence rather than by size or timing, why the triggers have to be fixed before anyone sees a case, and the documented approval machinery that turns a policy into an actual gate.*
 
 ## The Routing Axis Is Harm, Not Size
 
@@ -12,7 +12,7 @@ The question is which cases a person looks at, and there is exactly one defensib
 
 **Repeatability**, meaning whether one bad decision quietly recurs across every similar case until a human notices.
 
-Who **bears** it, meaning whether the cost lands on the organisation that made the decision or on somebody who never agreed to any of it.
+Who **bears** it, meaning whether the cost lands on the organization that made the decision or on somebody who never agreed to any of it.
 
 Now the two axes that feel right and are wrong.
 
@@ -67,10 +67,10 @@ Now the part that matters most, because it is the thing modes cannot override.
 Some actions are **auto-approved by no mode** at all, including **bypassPermissions**.<sup>[1]</sup> Three categories:
 
 - **Tools matched by an explicit ask rule**.
-- **Connector tools an organisation has set to ask**.
+- **Connector tools an organization has set to ask**.
 - **Tools that require user interaction**, such as the built-in clarifying-question tool and MCP tools marked as requiring it.
 
-An **organisational ask rule survives bypassPermissions**. That is the governance guarantee: the mode a developer chooses cannot dissolve a control the organisation set.
+An **organizational ask rule survives bypassPermissions**. That is the governance guarantee: the mode a developer chooses cannot dissolve a control the organization set.
 
 ## Plan Mode: Approval Before Anything Changes
 
@@ -126,7 +126,7 @@ One more, from the response itself: the **tool_use stop reason** means Claude is
 | Review must be affordable and meaningful | Gate on whether it can be undone and how far it spreads | A fixed review percentage, which cannot aim |
 | Consistency of review is questioned | Conditions written before any case arrives, applied to the case's content | Clock-based windows or every-Nth-item sampling |
 | What must be decided before a pilot, two wanted | Where the gates sit, and what rule each one applies | Writing the process down, teaching the reviewers, or iterating on results nobody has |
-| An organisation must guarantee certain tools always prompt | An ask rule, which no mode overrides, including bypassPermissions | Relying on the session's permission mode |
+| An organization must guarantee certain tools always prompt | An ask rule, which no mode overrides, including bypassPermissions | Relying on the session's permission mode |
 | `dontAsk` is proposed as a permissive setting | It runs only pre-approved tools | Reading the name as "allow everything quietly" |
 | Changes must be reviewed before any edit happens | Plan mode, with edits blocked until approval | Reviewing the diff after the edits are made |
 | A reviewer disagrees with part of a proposed plan | Edit the plan directly, then approve | Treating approval as binary |
@@ -143,7 +143,7 @@ The habit worth carrying: for each gate, ask **what it costs to be wrong** on th
 - Conditions are **written down before anybody sees a case** and applied to what the **case contains**, so the **same case comes out the same way** whoever is working. **Clock-based windows** and **every-Nth-item sampling** both fail this, because neither is **related to consequence**.
 - Two things are design decisions before a pilot: where the **gates sit**, and what **rule each one applies**. Writing it down and training the staff both **follow** from those, and iteration needs a **pilot nobody has run** yet.
 - Permission modes: **Manual** (config value `default`) runs **reads only**; **acceptEdits** adds **file edits and common filesystem commands**; **auto** runs everything with **background safety checks**; **dontAsk** runs **only pre-approved tools**; **bypassPermissions** runs everything.
-- Some actions are **auto-approved by no mode at all**, including bypassPermissions: tools matched by an **explicit ask rule**, connector tools an **organisation set to ask**, and tools **requiring user interaction**. An **organisational ask rule survives bypassPermissions**.
+- Some actions are **auto-approved by no mode at all**, including bypassPermissions: tools matched by an **explicit ask rule**, connector tools an **organization set to ask**, and tools **requiring user interaction**. An **organizational ask rule survives bypassPermissions**.
 - In plan mode, **edits stay blocked until the plan is approved**. The approval options are **proceed in auto mode**, **approve each edit manually**, or **keep planning**, and **Ctrl+G opens the plan in an editor** so a reviewer can **rewrite it before approving**.
 - The approval callback receives the **tool name and input**, **pauses execution until it returns**, and may **stay pending indefinitely**. A **deferred response** lets the process **exit and resume later** from the persisted session, so a **slow human is not an architectural problem**.
 - Responses include **approving as requested**, **approving with a modified input**, **approving plus suggesting a permission rule**, **rejecting with a message Claude can act** on, **suggesting an alternative**, and **redirecting with new instructions**. When an input is modified, Claude **sees the result** but is **not told it changed**.
@@ -153,7 +153,7 @@ The habit worth carrying: for each gate, ask **what it costs to be wrong** on th
 
 ## Endnotes for this chapter
 
-1. Permission modes set which actions run in a session without asking first, each mode making a different trade between convenience and oversight: the mode labelled Manual, with the config value default, runs reads only without a prompt; acceptEdits also runs file edits and common filesystem commands such as mkdir, touch, mv and cp; auto runs everything with background safety checks; dontAsk runs only pre-approved tools; and bypassPermissions runs everything. A set of actions is auto-approved by no mode at all, including bypassPermissions, among them tools matched by an explicit ask rule, connector tools an organization has set to ask, and tools that require user interaction such as the built-in AskUserQuestion tool and MCP tools marked as requiring it. In plan mode Claude researches and proposes changes without editing source, and edits stay blocked until the plan is approved; at the approval prompt the options are to approve and proceed in auto mode (or auto-accept edits where auto mode is unavailable), to approve and manually approve each edit, or to keep planning and say what to change, and Ctrl+G opens the proposed plan in a text editor for direct editing before Claude proceeds. Anthropic, *Choose a permission mode* (Claude Code Docs, accessed 2026-08-25), [https://code.claude.com/docs/en/permission-modes](https://code.claude.com/docs/en/permission-modes)
+1. Permission modes set which actions run in a session without asking first, each mode making a different trade between convenience and oversight: the mode labeled Manual, with the config value default, runs reads only without a prompt; acceptEdits also runs file edits and common filesystem commands such as mkdir, touch, mv and cp; auto runs everything with background safety checks; dontAsk runs only pre-approved tools; and bypassPermissions runs everything. A set of actions is auto-approved by no mode at all, including bypassPermissions, among them tools matched by an explicit ask rule, connector tools an organization has set to ask, and tools that require user interaction such as the built-in AskUserQuestion tool and MCP tools marked as requiring it. In plan mode Claude researches and proposes changes without editing source, and edits stay blocked until the plan is approved; at the approval prompt the options are to approve and proceed in auto mode (or auto-accept edits where auto mode is unavailable), to approve and manually approve each edit, or to keep planning and say what to change, and Ctrl+G opens the proposed plan in a text editor for direct editing before Claude proceeds. Anthropic, *Choose a permission mode* (Claude Code Docs, accessed 2026-08-25), [https://code.claude.com/docs/en/permission-modes](https://code.claude.com/docs/en/permission-modes)
 
 2. A callback passed in the query options fires whenever Claude wants to use a tool that nothing earlier in the permission flow has approved, receiving the tool name and input, and execution pauses until the callback returns; the callback can stay pending indefinitely, and where a user may take longer than the process can stay running, a deferred response lets the process exit and resume later from the persisted session. Documented responses include approving the action as requested, approving with a modified input (Claude sees the result but is not told the input changed), approving and echoing back a suggested permission rule so matching calls skip the prompt next time, with a suggestion carrying the local-settings destination written to a settings file so future sessions skip it, rejecting with a message Claude sees and may act on, suggesting an alternative, and redirecting entirely with new instructions. A permission-request hook can send external notifications to Slack, email or push when Claude is waiting for approval. Each call of the clarifying-question tool supports 1 to 4 questions with 2 to 4 options each. Anthropic, *Handle approvals and user input* (Claude Code Docs, accessed 2026-08-25), [https://code.claude.com/docs/en/agent-sdk/user-input](https://code.claude.com/docs/en/agent-sdk/user-input)
 

@@ -12,7 +12,7 @@ A feasibility assessment has three possible outcomes, and in practice you will s
 
 **No**. Not buildable inside the constraints as stated, and the constraints are not moving.
 
-Name the deliverable: the **feasibility verdict** is a written answer to whether this can be built inside the stated constraints, issued before the build starts, and it is a real deliverable rather than a mood. The reason the third verdict almost never appears is not that it is rarely true. It is that no organisation funds a line item for work it correctly declined to begin, so the cost of the absent "no" surfaces somewhere else entirely, half a year on, filed under a different cause.
+Name the deliverable: the **feasibility verdict** is a written answer to whether this can be built inside the stated constraints, issued before the build starts, and it is a real deliverable rather than a mood. The reason the third verdict almost never appears is not that it is rarely true. It is that no organization funds a line item for work it correctly declined to begin, so the cost of the absent "no" surfaces somewhere else entirely, half a year on, filed under a different cause.
 
 The habit that makes the verdict honest is small: say **what would have to be true** for the **answer to change**. A "no" with no conditions attached is an opinion. A "no" that names the two constraints which, if either moved, would make it a "yes" is an engineering result, and it is also the thing that gets the constraint moved.
 
@@ -62,7 +62,7 @@ Two consequences fall out of that test and both are worth carrying.
 
 **Eliminating a role is efficiency, not transformation**. The same work is being done for less. Nothing new became possible.
 
-**Time saved is not automatically value realised**. When hours per document drop and billable output stays flat, the efficiency gain is real and the productivity gain did not happen. That is not a rounding error, it is the most common way a successful pilot produces no business result, and naming it as unrealised productivity is what lets somebody go and fix it.
+**Time saved is not automatically value realized**. When hours per document drop and billable output stays flat, the efficiency gain is real and the productivity gain did not happen. That is not a rounding error, it is the most common way a successful pilot produces no business result, and naming it as unrealized productivity is what lets somebody go and fix it.
 
 ## What Each Lifecycle Phase Owes the Next One
 
@@ -70,11 +70,11 @@ The lifecycle runs discovery, design, handoff, monitoring, iteration. The useful
 
 That is the test that separates a genuine deliverable from a ceremonial one. A reusable evaluation set is consumed later. A distilled set of findings is consumed later. A status deck, an announcement, a frozen snapshot of a document nobody opens again, all record or celebrate what already happened and hand nothing forward.
 
-Handoff has the sharpest definition of the five and it is worth memorising. It is finished when the team taking the thing over can run it day to day, work out what went wrong when it misbehaves, and change it without breaking something, none of that requiring access to whoever built it. Three artifacts get you there: the reasoning behind each design decision, the operating procedures, and a set of checks the new team can run to find out whether a change broke anything.
+Handoff has the sharpest definition of the five and it is worth memorizing. It is finished when the team taking the thing over can run it day to day, work out what went wrong when it misbehaves, and change it without breaking something, none of that requiring access to whoever built it. Three artifacts get you there: the reasoning behind each design decision, the operating procedures, and a set of checks the new team can run to find out whether a change broke anything.
 
 Three things are conspicuously absent. The project's own history, the log of who argued what, and the timeline are all interesting, occasionally political, and of no use whatever to somebody trying to work out why the system just did that.
 
-Monitoring has an equally sharp definition and three named wrong answers. Sound practice looks at the system on a schedule, judges what it finds against a set of test cases topped up from real traffic, and lets that judgement decide whether a change ships. The three failures are acting on the calendar, acting because a vendor shipped something, and acting when a human complains. The first two move without evidence. The third is not monitoring, it is waiting.
+Monitoring has an equally sharp definition and three named wrong answers. Sound practice looks at the system on a schedule, judges what it finds against a set of test cases topped up from real traffic, and lets that judgment decide whether a change ships. The three failures are acting on the calendar, acting because a vendor shipped something, and acting when a human complains. The first two move without evidence. The third is not monitoring, it is waiting.
 
 ## Iteration Versus Redesign: One Test
 
@@ -99,7 +99,7 @@ Four families cover almost everything here.
 | An outcome stated as time or cost per item of work | Efficiency | Reading it as productivity because people are involved |
 | An outcome stated as output per person per period | Productivity | Reading it as efficiency because the work got faster |
 | A role was removed, or the same work now costs less | Efficiency | Calling it transformation, which requires something newly possible |
-| Time was saved but the business output did not move | The efficiency gain is real and the productivity gain was not realised | Recording it as a second efficiency win, or as a failure of the system |
+| Time was saved but the business output did not move | The efficiency gain is real and the productivity gain was not realized | Recording it as a second efficiency win, or as a failure of the system |
 | A response time, availability or throughput commitment is stated | Apply it as an elimination gate before any scoring | Weighing it against cost and quality, or trusting tuning to close it |
 | A workload might not fit the context window | Measure it with the token counting endpoint before deciding anything | Estimating by eye, or assuming prompt work will make it fit |
 | Work does not have to be interactive | Batch it and take the 50% reduction | Defaulting to synchronous because the prototype was |
@@ -118,11 +118,11 @@ The habit worth more than the table: when an option names a benefit, ask **what 
 - A model has a **retirement date** and at **least 60 days notice**, after which requests to it fail. A design pinned to one model has a **shelf life**, so the migration path belongs in the plan.
 - A stated SLA is an **elimination gate applied before value scoring**, not a fifth factor to trade against cost and quality. The test for whether something is a real commitment: **something is owed when the number is missed**.
 - **Five value pillars**: efficiency, productivity, transformation, cost, performance SLAs. Efficiency and productivity are separated by the denominator: **per unit of work is efficiency**, **per person is productivity**, and transformation requires **work that was not previously possible** at any price. Removing a role is efficiency.
-- Hours saved is **not value realised**. When time per item falls and business output stays flat, that is **unrealised productivity**, and naming it that way is what lets somebody act on it.
+- Hours saved is **not value realized**. When time per item falls and business output stays flat, that is **unrealized productivity**, and naming it that way is what lets somebody act on it.
 - A lifecycle phase output is only real if a **later phase consumes** it. Records, announcements and frozen snapshots hand nothing forward.
 - Handoff is finished when the team inheriting the system can **run it, diagnose it and change it safely** with **nobody from the original team available**. That takes **design rationale**, **operating procedures**, and a **runnable set of checks**. Project history, timelines and decision logs do none of that work.
 - Iteration becomes **redesign** only when a requirement arrives that the **current decomposition cannot express**. Anything the existing components and interfaces can absorb is iteration, however difficult.
-- Sound monitoring means **looking on a schedule**, judging against **test cases topped up from real traffic**, and letting that judgement **gate the change**. Acting on the calendar or on a vendor release moves without evidence, and acting on a complaint is not monitoring at all.
+- Sound monitoring means **looking on a schedule**, judging against **test cases topped up from real traffic**, and letting that judgment **gate the change**. Acting on the calendar or on a vendor release moves without evidence, and acting on a complaint is not monitoring at all.
 
 ## Endnotes for this chapter
 
