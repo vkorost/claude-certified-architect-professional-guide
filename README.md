@@ -6,7 +6,7 @@
 
 A practitioner guide for the Anthropic **CCAR-P** certification: 21 chapters, around 80K words, across all seven exam domains. Pattern selection, context strategy, retrieval design, integration surfaces, evaluation, safety and guardrail placement, stakeholder communication, and the lifecycle work that starts after a system ships.
 
-> **Blueprint change, 7 December 2026.** Anthropic has published exam guide **version 1.1**, effective 7 December 2026. It reweights the domains, halves Domain 6, and replaces the 38 objectives with 39 named skills. This book was written against version 1.0 and is being revised. The [coverage map](./book/chapters/95-coverage-map.md) is already rebuilt against 1.1 and states, skill by skill, where the book is complete, partial, or silent. Read the [Coverage cutoff](#coverage-cutoff) section before you plan your study time.
+> **Blueprint change, 7 December 2026.** Anthropic has published exam guide **version 1.1**, effective 7 December 2026. It reweights the domains, halves Domain 6, and replaces the 38 objectives with 39 named skills. The book has been revised against it: the [coverage map](./book/chapters/95-coverage-map.md) is rebuilt on the 39 skills and **all thirty-nine are now covered**, with the nine the first edition did not reach written on 30 November 2026. Read the [Coverage cutoff](#coverage-cutoff) section before you plan your study time.
 
 The editorial position is this: the exam tests decisions, not features. Much of what it asks has no documentation page behind it, because it is asking how an architect behaves and not how Claude behaves. So the book argues each decision to the point where the trade-off is visible, on the theory that reasoning transfers to a question nobody has seen and a memorized answer does not.
 
@@ -103,7 +103,7 @@ Each chapter names the mistakes that wrong answers are built out of, in bold, be
 
 ## How it was made
 
-The corpus is Anthropic's own documentation, downloaded in August 2026: close to 500 pages across the platform, Claude Code and the protocol specification. Plus the published exam guide, version 1.0, July 2026. Version 1.1 of the guide, effective 7 December 2026, arrived after the book was written and is being worked in; see [Coverage cutoff](#coverage-cutoff).
+The corpus is Anthropic's own documentation, downloaded in August 2026: close to 500 pages across the platform, Claude Code and the protocol specification. Plus the published exam guide, version 1.0, July 2026. Version 1.1 of the guide, effective 7 December 2026, arrived after the book was written; the material it added was researched on 30 November 2026 and is dated as such in the endnotes, so the book carries two research dates on purpose. See [Coverage cutoff](#coverage-cutoff).
 
 Two of my own tools did the gathering.
 
@@ -145,7 +145,7 @@ Anthropic has since published **version 1.1, effective 7 December 2026**. It cha
 - **Rebalanced weights**: Domain 1 → 18%, Domain 2 → 13%, Domain 3 → **21%**, Domain 4 → 17%, Domain 5 → 16%, Domain 6 → **7%**, Domain 7 → 8%. Domain 6 lost exactly half its weight; Integration is now more than a fifth of the exam.
 - **39 named skills with descriptions** in place of 38 terse objectives, rewritten across all seven domains, naming material the earlier guide did not: agent-runtime and deployment-surface selection, production reliability controls, the LLM-as-judge bias taxonomy, the context-lifecycle trio, and model version migration.
 
-**What this means for reading this book.** The [coverage map](./book/chapters/95-coverage-map.md) has been rebuilt against version 1.1 and carries a per-skill Coverage column: of the 39 skills, **30 are covered, 8 are partial, and 1 is a gap**. It also lists the nine specific things the book does not yet cover and where to read them instead. The chapters themselves are being revised against 1.1; this note will say so when that is done.
+**What this means for reading this book.** The chapters were revised against version 1.1 on 30 November 2026. The [coverage map](./book/chapters/95-coverage-map.md) is rebuilt on the 39 skills and carries a per-skill Coverage column in which **all thirty-nine are covered**; its closing table names the nine skills the first edition did not reach, the eleven new sections written for them, and the chapter each one sits in. The revision added about 13,000 words across chapters 7, 9, 10, 13, 14, 15 and 17 and **changed no chapter numbering**, so every existing link and cross-reference still resolves.
 
 If you are sitting the exam **on or after 7 December 2026**, version 1.1 is your blueprint, and the coverage map rather than the chapter order should drive how you ration your time. Anthropic distributes both guides through the Partner Academy, and the version and effective date are printed in the header of each.
 

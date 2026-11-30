@@ -84,6 +84,48 @@ Then the constraint that overrides the performance argument entirely. When the c
 
 Two summarizing moves look like answers here and are not. **Summarizing once at intake** and querying the summary afterwards is cheap and **discards the material the later questions are about**, so it trades the thing being asked for. **Moving to a smaller model** changes the rate on the meter and not the reading. The same oversized request is still assembled and still sent, so the volume that caused the problem is exactly where it was.
 
+## The First Question Is Whether to Index at All
+
+Everything above assumes a pipeline. Before designing one, check whether the corpus needs it, because there is a published threshold and it is higher than most people guess.
+
+Anthropic's own guidance is direct: **a knowledge base smaller than 200,000 tokens, which it puts at about 500 pages of material, can simply be included in the prompt**, with no need for retrieval-augmented generation or similar methods, and prompt caching makes that approach faster and cheaper.<sup>[6]</sup>
+
+Call that option **full-corpus context**: the whole body of material travels in the request, and retrieval is replaced by the model reading everything. It removes the entire class of defects this chapter has been describing. Nothing can be mis-chunked, no embedding can put the text on the wrong side of a boundary, and no query can fail to retrieve a passage that was present all along, because selection never happens.
+
+So the retrieval decision is a ladder of three, taken in order, and the exam asks you to climb only as far as the constraints force:
+
+| Option | When it is right | What it costs |
+|---|---|---|
+| **Full-corpus context** | The corpus fits, around 200,000 tokens or 500 pages, and is stable enough to cache | Tokens on every request, which caching reduces but does not remove |
+| **An indexed pipeline** | The corpus exceeds the window, or changes faster than a cache tolerates | Every failure mode in this chapter, and an index to keep current |
+| **Agentic search with tools** | The material lives behind a system that must be queried live, as Chapter 4 sets out | Round trips, and a loop whose depth is not known in advance |
+
+The **named anti-pattern is the pipeline built for a corpus that fits**. It is seductive because building the pipeline is the recognizable form of the work, and because a design that indexes looks more serious than one that pastes. An option proposing a chunking strategy for a stated corpus of a few hundred pages has answered a question the scenario did not ask.
+
+## Contextual Retrieval Repairs the Chunk That Lost Its Document
+
+When the corpus does need an index, one documented technique addresses the specific defect this chapter opened with: a chunk, once split out, no longer carries the document that gave it meaning.
+
+**Contextual retrieval** prepends a short, chunk-specific piece of explanatory context to each chunk **before it is embedded and before the keyword index is built**, so the stored unit keeps track of what it belongs to. The generated context is **usually 50 to 100 tokens**.<sup>[6]</sup>
+
+The reported effect is measured against a named metric, which is worth repeating exactly because the number means nothing without it. The measure is the **top-20-chunk retrieval failure rate**, described as the percentage of relevant documents that fail to be retrieved within the top 20 chunks.<sup>[6]</sup> Against that measure:
+
+| Configuration | Reported reduction in the top-20-chunk retrieval failure rate |
+|---|---|
+| Contextual embeddings | **35%**, from 5.7% to 3.7% |
+| Contextual embeddings with contextual keyword search | **49%**, from 5.7% to 2.9% |
+| Both, with a reranking step added | **67%**, from 5.7% to 1.9% |
+
+Three things about that table matter more than the figures.
+
+It is **Anthropic's own benchmark on its own evaluation**, published in September 2024, and not a guarantee about your corpus. The guidance's own closing advice is to run evaluations rather than to adopt the numbers.<sup>[6]</sup>
+
+The gains **stack in a specific order**, and the largest single step is the first. Adding context to the embeddings does most of the work; the keyword index and the reranker each add less than the step before them. A design arguing for a reranker while leaving its chunks contextless has bought the small improvement and skipped the large one.
+
+And the **retrieval depth is part of the technique**. The documented configuration retrieves the top 150 chunks, reranks them, and keeps the top 20; of 5, 10 and 20 chunks delivered to the model, 20 performed best.<sup>[6]</sup> So a reranker is not a filter bolted onto an unchanged pipeline. It is a reason to retrieve **more** than you intend to use.
+
+The cost is documented as a **one-time $1.02 per million document tokens** to generate the contextualized chunks, under stated assumptions about chunk and document sizes.<sup>[6]</sup> One-time is the operative word: it is an ingestion cost rather than a per-query one, which is why it does not trade against the latency budgets of Chapter 11.
+
 ## How Wrong Answers Are Built on Retrieval Pipeline Questions
 - **Quantity offered against a content defect**. The option retrieves more passages, enlarges chunks, adds overlap or re-ranks. The test: does this change what is **inside a retrieved piece**, or only how **many pieces** there are?
 - A **downstream stage offered against an upstream problem**. The option tunes generation, breadth or cadence against material that is already in the passage set. The test: at which **stage does the bad content enter**, and at which **stage can it be excluded**?
@@ -104,6 +146,11 @@ Two summarizing moves look like answers here and are not. **Summarizing once at 
 | A very large tool catalog is hurting the context | Search the catalog and load only what the task needs | Loading every definition up front |
 | One large document is queried many times in one case | Cache it as the prefix; the material repeats and the question moves | Indexing it, which builds a second copy to solve a reuse problem |
 | Content may not leave the customer boundary | An external index is out; a cache creates no durable copy elsewhere | Choosing on retrieval quality and treating the boundary as a later detail |
+| The corpus is a few hundred pages | Put all of it in the prompt and cache it; no pipeline at all | Designing a chunking strategy for a corpus that already fits in the window |
+| A chunk retrieves but reads as though it is missing its document | Prepend chunk-specific context before embedding and before indexing | A larger chunk size, which dilutes the match without restoring the document |
+| A reranker is proposed for an existing pipeline | Add context to the chunks first; that is the larger documented step | Buying the smaller improvement while the chunks stay contextless |
+| A reranker is in the design | Retrieve more than you will use, then rerank down to it | Reranking the same shortlist, which cannot surface what was never retrieved |
+| Benchmark figures are quoted for a retrieval change | Treat them as the vendor's own evaluation and run your own | Adopting a published reduction as a prediction about this corpus |
 
 The habit worth carrying: for any proposed retrieval change, ask whether it alters the **contents of the passage set** or only its **size**. Most wrong answers here are quantity changes offered against a quality problem.
 
@@ -119,6 +166,13 @@ The habit worth carrying: for any proposed retrieval change, ask whether it alte
 - **Anthropic does not provide an embedding model**, and documents and queries are embedded with **different input types** marking which side of the retrieval each sits on.
 - A very large tool catalog is solved the **same way as a large corpus**: **search it at request time** and **load only what is needed**, by regular expression, by natural language against BM25, or by a custom embedding-based search.
 - **Repeated material with a moving question is a caching shape**; **fresh material on every request is a retrieval shape**. The test is **what stays identical between two consecutive requests**. A **boundary constraint settles it before performance does**, because an **index is a durable second copy** of the content and a **cache is not**.
+- **The first retrieval question is whether to index at all.** A knowledge base under about **200,000 tokens, or roughly 500 pages**, can go **entirely in the prompt** with no retrieval layer, and caching makes that cheaper. Full-corpus context removes **every defect in this chapter at once**, because selection never happens.
+- The ladder is **full-corpus context, then an indexed pipeline, then agentic search**, climbed only as far as the constraints force. A chunking strategy proposed for a corpus that **fits** answers a question nobody asked.
+- **Contextual retrieval** prepends **50 to 100 tokens** of chunk-specific context **before embedding and before the keyword index is built**, so the stored unit keeps the document that gave it meaning.
+- Its reported gains are against a named measure, the **top-20-chunk retrieval failure rate**, and they **stack in order**: **35%** for contextual embeddings, **49%** adding contextual keyword search, **67%** adding a reranker. The **first step is the largest**, so a reranker in front of contextless chunks bought the small win and skipped the big one.
+- Those are **Anthropic's own benchmark numbers from September 2024**, and that guidance's own advice is to **run your own evaluations** rather than adopt them.
+- A reranker changes the **retrieval depth**, not merely the ordering: the documented shape retrieves **150**, reranks, and keeps **20**. Reranking an unchanged shortlist cannot surface what was never retrieved.
+- Contextualizing chunks is an **ingestion cost, documented at about $1.02 per million document tokens, one time**, so it does not trade against a per-query latency budget.
 
 ## Endnotes for this chapter
 
@@ -131,3 +185,5 @@ The habit worth carrying: for any proposed retrieval change, ask whether it alte
 4. Anthropic states that it does not offer its own embedding model and directs readers to a third-party embeddings provider; the page's worked retrieval example embeds documents and queries with different input types, marking which side of the retrieval the text sits on. Anthropic, *Embeddings* (Claude Platform Docs, accessed 2026-08-25), [https://platform.claude.com/docs/en/build-with-claude/embeddings](https://platform.claude.com/docs/en/build-with-claude/embeddings)
 
 5. The tool search tool is documented as the way to keep a very large tool catalog usable: rather than loading every definition into the context window at the outset, Claude searches the catalog and loads only the definitions a task needs. Two variants are documented, one in which Claude constructs regular expression patterns and one in which Claude issues natural language queries against BM25, and the page notes that a custom tool search can be implemented using embeddings or semantic search. Anthropic, *Tool search tool* (Claude Platform Docs, accessed 2026-08-25), [https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool)
+
+6. Anthropic's engineering write-up on contextual retrieval states that a knowledge base smaller than 200,000 tokens, which it puts at about 500 pages of material, can be included in its entirety in the prompt with no need for retrieval-augmented generation or similar methods, and that prompt caching makes that approach faster and cheaper. For larger corpora it describes prepending chunk-specific explanatory context to each chunk before embedding it and before creating the keyword index, with the resulting contextual text usually 50 to 100 tokens. Its reported results are given against the top-20-chunk retrieval failure rate, which it describes as the percentage of relevant documents that fail to be retrieved within the top 20 chunks: contextual embeddings reduced that rate by 35%, from 5.7% to 3.7%; combining contextual embeddings with contextual keyword search reduced it by 49%, from 5.7% to 2.9%; and adding a reranking step reduced it by 67%, from 5.7% to 1.9%. On configuration it reports retrieving the top 150 chunks and reranking down to 20, and that of 5, 10 and 20 chunks delivered it found 20 the most performant of those options; it notes that the choice of chunk size, chunk boundary and chunk overlap can affect retrieval performance, and advises always running evaluations. It gives the one-time cost of generating contextualized chunks as $1.02 per million document tokens, assuming 800-token chunks, 8,000-token documents, 50-token context instructions and 100 tokens of context per chunk. Anthropic, *Introducing Contextual Retrieval* (Anthropic engineering, 19 September 2024, accessed 2026-11-30), [https://www.anthropic.com/engineering/contextual-retrieval](https://www.anthropic.com/engineering/contextual-retrieval)

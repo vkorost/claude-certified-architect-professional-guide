@@ -155,6 +155,29 @@ The second is the dangerous one for an evaluation runner: a truncated structure 
 
 Refusals themselves arrive in three different shapes, which is why they are so easy to under-handle.<sup>[5]</sup> A stop reason of refusal when streaming classifiers intervene on potential policy violations. A 400 error when input or copyright validation fails. A standard text response when the model itself declines. The instruction is explicit: handle a **refusal as its own outcome** rather than as an **errored result**, and note that monitoring built only on **error rates** will **not surface** it at all.
 
+## Four Named Biases, and the Correction Each One Takes
+
+A judge that disagrees with human review presents the same way whatever is wrong with it, which is why the repair cannot be chosen from the symptom. **Four biases have names**, and the blueprint asks which correction addresses the responsible one.<sup>[6]</sup> Each takes a different correction, and picking between them means looking at the **structure of the setup** rather than at the scores.
+
+**Position bias** is a preference for a candidate because of where it sat. It shows up wherever two outputs are compared in a fixed order. The correction is structural rather than instructional: **randomize the order per case**, or score both orders and average them. Telling a judge to ignore position does not remove it.
+
+**Verbosity bias** is a preference for the longer answer. Its tell is that the preferred outputs are reliably the longer ones across cases that have nothing else in common. The correction is to say in the rubric that **length earns nothing on its own**, and better, to score criteria that do not move with length, so completeness is judged against a named list rather than against bulk.
+
+**Self-preference** is a judge favoring output that resembles its own. This chapter already has one instance of the remedy: the grader running in a **separate context window** from the work it marks. The fuller form is that the model under test **should not be its own judge**, and where a call is close, a judge from a different family or a small panel is worth the cost.
+
+**Judge drift** is the one that passes every check on the day it is installed. A judge calibrated once stays calibrated only until the prompt, the model or the traffic moves, and then its scores keep arriving in the same format while meaning something different. The correction is the one habit this chapter has already named as mandatory, stated as a schedule: **re-measure agreement against human labels**, and treat a fall in agreement as an instrument fault rather than as a change in quality.
+
+Put those four together and a diagnostic falls out. The question to ask is not which bias is most likely but which of these is **true of the arrangement in front of you**:
+
+| What is true of the setup | The bias it produces | The correction |
+|---|---|---|
+| Two candidates are presented in a fixed order | **Position** | Randomize per case, or score both orders and average |
+| The preferred outputs are consistently the longer ones | **Verbosity** | Rubric states that length earns nothing; score against a named list |
+| The judge is the model under test, or its close relative | **Self-preference** | A different model, a different family, or a panel for close calls |
+| Agreement with human labels held once and was never remeasured | **Drift** | Re-measure on a schedule; a fall in agreement is an instrument fault |
+
+The trap in an option list is a correction borrowed from the wrong row. Randomizing order does nothing about a judge that prefers length. A sterner instruction does nothing about either, because **none of these four is a failure of instruction-following**: each is a property of how the comparison was built. And re-calibration, which answers drift, cannot answer a bias that was present from the first run, because the first run is the thing it would calibrate against.
+
 ## How Wrong Answers Are Built on Evaluation Questions
 - A **number offered where a standard is missing**. The option produces a measurement with nothing to compare it against. The test: was a **threshold agreed before the result was known**?
 - **Reading the score differently instead of fixing the sample**. The option adds caveats, intervals or segmentation against a coverage gap. The test: after this change, does the **evaluation population match the deployment population**?
@@ -185,6 +208,11 @@ Refusals themselves arrive in three different shapes, which is why they are so e
 | A first evaluation set is being built before launch | Real historical items labeled by experts, covering edge cases and rare costly categories, proportions recorded | Generated examples, the most memorable items from development, or labels from the system itself |
 | A test type is named and has to be placed | Unit isolates a component, integration exercises the contract, smoke checks the critical path fast, regression pins what already worked, adversarial attacks it | Reading regression as a scope rather than as the reason a test exists |
 | What must exist before drafting a guide section, two wanted | The audience with the questions it answers, and the section outline | Translation, version control or validation, every one of which consumes drafted text |
+| A judge disagrees with human review | Find which structural property of the setup is present, then correct that | Rewriting the judge prompt more firmly, which addresses none of the four |
+| Two candidates are always shown in the same order | Randomize order per case, or score both orders and average | An instruction to ignore position |
+| The judge reliably prefers the longer answer | Rubric says length earns nothing; score against a named list | A length cap, which changes the outputs rather than the measurement |
+| The judge is the same model that produced the answers | A different model or family, and a separate context window | Keeping it and raising the sampling count |
+| Agreement with human labels was measured once, at setup | Re-measure on a schedule and treat a fall as an instrument fault | Treating the drop in scores as a drop in quality |
 
 The habit worth carrying: ask what this **evaluation would have to show** for you to **stop the release**. If nothing would, it is a report rather than a gate.
 
@@ -204,6 +232,12 @@ The habit worth carrying: ask what this **evaluation would have to show** for yo
 - Refusals arrive **three ways**: a **refusal stop reason** from streaming classifiers, a **400** when input or copyright validation fails, and an **ordinary text response** when the model itself declines. **Handle a refusal as its own outcome**, because **monitoring built on error rates will never show** it.
 - **Five test types, each anchored to something different**: **unit** to one component with its dependencies **stubbed**, **integration** to the **contract between two components**, **smoke** to the **critical path run fast** to decide whether the build is worth testing further, **regression** to **behavior that already worked**, **adversarial** to the system under **deliberate attack**. The type names **why a test exists**, not **how much it touches**.
 - Before **drafting a section of an architecture guide**, two things must already exist: the **audience with the questions that section answers**, and the **section outline**. Translation, version control and validation all **consume drafted text**, so each is a **consumer wearing a prerequisite's costume**.
+- A judge that disagrees with human review **looks the same whatever is wrong with it**, so the correction is chosen from the **structure of the setup**, never from the scores.
+- **Position bias** comes from a fixed presentation order, and the fix is **structural**: randomize per case, or score both orders and average. An instruction to ignore position does not remove it.
+- **Verbosity bias** shows as a reliable preference for the longer answer. The fix is a rubric stating that **length earns nothing on its own**, and scoring against a **named list** rather than against bulk.
+- **Self-preference** is a judge favoring what resembles its own output. The model under test is **not its own judge**; a separate context window is the minimum, a different family or a small panel the fuller answer.
+- **Judge drift** passes on installation day and fails later. The fix is to **re-measure agreement against human labels on a schedule** and to read a fall in agreement as an **instrument fault, not a quality change**.
+- **None of the four is a failure of instruction-following**, which is why a sterner prompt answers none of them. And **re-calibration cannot answer a bias present from the first run**, because that run is what it would calibrate against.
 
 ## Endnotes for this chapter
 
@@ -216,3 +250,5 @@ The habit worth carrying: ask what this **evaluation would have to show** for yo
 4. Structured outputs constrain responses to a supplied schema through constrained decoding, and the documentation states that while schema compliance is guaranteed in most cases there are scenarios where the output may not match the schema, naming a refusal, which returns a stop reason of refusal, and reaching the maximum token limit, which returns a stop reason of max_tokens with the structured output cut off before completion. Anthropic, *Structured outputs* (Claude Platform Docs, accessed 2026-08-25), [https://platform.claude.com/docs/en/build-with-claude/structured-outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
 
 5. The API handles refusals in three different ways: a stop reason of refusal returned when streaming classifiers intervene on potential policy violations, 400 error codes when input or copyright validation fails, and standard text responses when the model itself refuses; the page instructs that a refusal be handled as its own outcome rather than as an errored result, and notes that monitoring built only on error rates will not surface it. Anthropic, *Handle streaming refusals* (Claude Platform Docs, accessed 2026-08-25), [https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals)
+
+6. The revised exam guide, version 1.1, effective 7 December 2026, replaces the earlier list of 38 objectives with 39 named skills, each carrying a description of the competency measured. Its document control records the revision as revised objectives, descriptions, and sample items. Anthropic, *Claude Certified Architect – Professional Exam Guide*, version 1.1 (Claude Certification Program, effective 7 December 2026, accessed 2026-11-30), [https://platform.claude.com/docs/en/certifications](https://platform.claude.com/docs/en/certifications) The four judge biases named in this section — position, verbosity, self-preference and judge drift — are the ones its Domain 4 skill description lists as the candidate causes when an LLM-as-judge or rubric-based evaluation produces results inconsistent with human review. The mechanism and the correction given for each here are this book's argument, not the guide's: the guide names the biases and asks which correction addresses the responsible one, and does not set out the corrections itself.

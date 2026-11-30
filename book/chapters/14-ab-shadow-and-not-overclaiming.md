@@ -115,6 +115,24 @@ Both wrong directions decide before measuring. **Withdrawing the service** trade
 
 The **named anti-pattern is the diagnosed anecdote**: a single observation treated as a measurement, in either direction. Concluding the system is broken and concluding it is fine are the same error made with the same evidence.
 
+## Repeating a Case Is How You Separate the Change from the Noise
+
+An arm-to-arm comparison assumes that a difference in the numbers came from the difference between the arms. The same system run twice does not return the same score, so that assumption needs earning rather than asserting, and the instrument for earning it is **repetition of each case**.
+
+Call the thing being separated out **run-to-run variance**: the spread in results when nothing has changed and the same input is submitted again. The blueprint names it, and asks for the **number of trials per case** needed to separate the configuration's effect from it within a stated sample and cost budget.<sup>[6]</sup> It has ordinary causes, and most of them are in the harness rather than the model, which is why it is worth looking for before concluding anything. Unseeded randomness, iteration whose order is not fixed, anything that reads a clock, and a grader that is itself a model all add spread that has nothing to do with the configuration under test.
+
+The arithmetic is unforgiving and worth carrying as a shape rather than a formula. **Resolution improves with the square root of the total observations**, meaning the number of cases multiplied by the repetitions of each. So a set of 25 cases run twice resolves a difference of roughly fourteen points, and a hundred cases run twice roughly seven. Those are the magnitudes a comparison can actually see.
+
+Two consequences follow, and both are exam-shaped.
+
+**A difference smaller than the spread is not a result.** A reported improvement of a few points, on a set of a few dozen cases run once, is indistinguishable from the same system measured twice. The honest report of that run is that the experiment could not resolve the question, which is a different statement from the change not working.
+
+**Cases and repetitions are two settings on one dial, and they are budgeted together.** More cases widen what the set covers; more repetitions sharpen what it can resolve on the coverage it already has. A design that needs to detect a small change on a narrow behavior is better served by repeating a modest set than by broadening a single-run one. The decision belongs **before** the run, because discovering afterward that the comparison never had the resolution to see the effect means paying for it twice.
+
+This is the arithmetic sitting underneath the fifty-session rule earlier in this chapter. A winner declared on fifty sessions is not wrong because fifty is a small number in the abstract; it is wrong because fifty sessions, run once each, resolve a gap far wider than the gap being claimed.
+
+The **named anti-pattern is the single-run comparison**: two arms, one pass each, and a difference reported to a precision the design never had.
+
 ## How Wrong Answers Are Built on Testing and Diagnosis Questions
 - A **prerequisite that needs the results**. The option fixes a threshold or a decision against measurements that do not exist yet. The test: could this be **written down before any traffic is served**?
 - **Validation with no new information, or no protection**. The option runs more offline tests, or exposes everybody. The test: does this bring in **inputs the suite has not seen**, and does it **cap who is affected** if it goes wrong?
@@ -140,6 +158,10 @@ The **named anti-pattern is the diagnosed anecdote**: a single observation treat
 | An agent fails a minority of runs with no pattern in the output | Compare the step-by-step records of failing and passing runs on similar inputs | A larger model, more evaluation cases, or a rerun at different sampling settings |
 | A summarizer introduces detail the source never contained | Restrict it to the documents, verify claims against them, and route poor scores to a person | Higher temperature, a second summarizing pass, or a longer output allowance |
 | One user reports one bad output on a long-running system | Sample recent output to get a rate, and establish whether a control was ever meant to catch it | Withdrawing the service immediately, or recording it as an isolated case |
+| Two configurations differ by a few points on one pass | Report that the run could not resolve it, and repeat the cases | Shipping the winner, or concluding the change does not work |
+| A comparison must detect a small change | Repeat each case; resolution grows with the square root of cases times repetitions | Adding cases alone, which widens coverage without sharpening resolution |
+| The same input scores differently on re-run | Look in the harness first: seeds, ordering, clocks, and a model grader | Treating the spread as model behavior and averaging it away |
+| A sample and cost budget is fixed | Budget cases and repetitions together, before the run | Choosing the case count first and repeating only if something looks odd |
 
 The habit worth carrying: before running anything, write down **what result would make you abandon the change**. An experiment with no losing outcome is a launch with extra steps.
 
@@ -156,6 +178,12 @@ The habit worth carrying: before running anything, write down **what result woul
 - **Weights are fixed for an ID**; the serving infrastructure is **not**. The request router, safety classifiers and sampling logic can change, and an update to any of them can **shift observed behavior** with the ID and the weights untouched. Unexpected behavior on a previously stable ID points at an **infrastructure update**, not a silent model swap.
 - **Test against a replacement model well before the retirement date**, on the **tasks that matter** to you. Generic capability claims are **not a migration test**.
 - Batch rejects **streaming**, the **fast-mode speed parameter**, **stateful thread parameters**, and **cache and context routing hints**, all with a **validation error**, because each belongs to **synchronous, stateful or streaming interaction** and **batch is none** of those.
+- A comparison only attributes a difference to the arms if it can **separate that difference from run-to-run variance**, the spread seen when nothing has changed. Repeating each case is the instrument for it.
+- Most of that spread is in the **harness, not the model**: unseeded randomness, unfixed iteration order, anything reading a clock, and a **grader that is itself a model**. Look there before concluding anything about the configuration.
+- **Resolution grows with the square root of cases times repetitions.** Twenty-five cases run twice resolve roughly fourteen points; a hundred run twice, roughly seven. Those are the differences the comparison can see at all.
+- **A difference smaller than the spread is not a result.** The honest report is that the run **could not resolve the question**, which is not the same statement as the change not working.
+- **Cases and repetitions are one dial budgeted together, before the run.** Cases widen coverage; repetitions sharpen resolution. Finding out afterward that the design could never have seen the effect means paying twice.
+- That arithmetic is what makes the **fifty-session winner** wrong: not because fifty is small in the abstract, but because fifty single runs resolve a gap far wider than the one being claimed.
 
 ## Endnotes for this chapter
 
@@ -168,3 +196,5 @@ The habit worth carrying: before running anything, write down **what result woul
 4. Almost any Messages API request can be included in a batch, but a small number of parameters are unsupported and including any of them returns a validation error: streaming, because batch results are returned as a single file rather than a stream; the fast-mode speed parameter, because it tunes synchronous latency which does not apply to asynchronous processing; the stateful thread parameters, because batch requests are not stateful; and the cache and context routing hints, because they apply only to synchronous request scheduling. Anthropic, *Batch processing* (Claude Platform Docs, accessed 2026-08-25), [https://platform.claude.com/docs/en/build-with-claude/batch-processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing)
 
 5. Techniques for minimizing hallucination include allowing Claude to say that it does not know, restricting it to information contained in the provided documents rather than its general knowledge, requiring it to identify the supporting passages before answering, and verifying claims afterwards, with human review used where accuracy is critical. Anthropic, *Reduce hallucinations* (Claude Platform Docs, accessed 2026-08-28), [https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations)
+
+6. The revised exam guide, version 1.1, effective 7 December 2026, replaces the earlier list of 38 objectives with 39 named skills, each carrying a description of the competency measured. Its document control records the revision as revised objectives, descriptions, and sample items. Anthropic, *Claude Certified Architect – Professional Exam Guide*, version 1.1 (Claude Certification Program, effective 7 December 2026, accessed 2026-11-30), [https://platform.claude.com/docs/en/certifications](https://platform.claude.com/docs/en/certifications) Its Domain 4 skill description for experimental design asks for a design that yields an interpretable comparison of two candidate prompt or model configurations within a stated sample and cost budget, including the number of trials per case needed to separate the configuration effect from run-to-run variance. The square-root relationship and the worked magnitudes given in this section are standard sampling arithmetic rather than a claim from the guide, which names the requirement without stating a formula.

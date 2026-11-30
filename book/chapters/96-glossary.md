@@ -50,6 +50,8 @@ The **working-memory cliff** (ch. 7). The point where adding context stops helpi
 
 **Agent** (ch. 4). The pattern that picks each next step by looking at what the last one returned. Not "more capable" or "more autonomous".
 
+**Agent runtime** (ch. 10). The thing that carries the agent loop: takes a model response, runs the tool it asked for, appends the result and repeats, managing context while that happens. Two independent questions pick one, who supplies the harness and who supplies the deployment, which is why there are four options rather than a spectrum.
+
 **AI Fluency, the 4Ds** (ch. 1). **Delegation**, deciding what the model does at all; **Description**, telling it what you want; **Discernment**, judging what came back; **Diligence**, owning what you ship. Three named parts each, twelve in total.
 
 **Approval rate parity** (ch. 17). Whether each group gets a yes at a similar rate. Silent on **who was refused in error**, which is **error rate parity**, a separate measurement.
@@ -80,6 +82,8 @@ The **working-memory cliff** (ch. 7). The point where adding context stops helpi
 
 **Context window** (ch. 7). Working memory rather than storage. Everything counts toward it, including tool definitions and cached prefixes.
 
+**Contextual retrieval** (ch. 9). Prepending a short piece of chunk-specific explanatory context, usually 50 to 100 tokens, to each chunk before it is embedded and before the keyword index is built, so a chunk keeps the document that gave it meaning. The largest single reported step of the three; a reranker in front of contextless chunks skips it.
+
 **Discernment observation** (ch. 1). A statement about the **output**, the **reasoning that produced it**, or the **system's behavior**. A caveat about **sample size or study duration** is not one.
 
 **Effort** (ch. 7). Soft guidance on how much of the output allowance goes to thinking, with levels max, xhigh, high, medium and low, where high is the default. Controls how much the model thinks, not how much it says.
@@ -90,6 +94,8 @@ The **working-memory cliff** (ch. 7). The point where adding context stops helpi
 
 **Files API** (ch. 6). Create-once, use-many: upload a file once and reference it by identifier rather than re-sending it.
 
+**Full-corpus context** (ch. 9). Putting the whole body of material in the request and letting the model read it, instead of retrieving from it. Documented as the right answer under about 200,000 tokens, roughly 500 pages. It removes every chunking and embedding defect at once, because selection never happens.
+
 **Functional requirement** (ch. 2). A statement of what the system does, expressed in the subject matter of the job. Move it to a system doing different work and it stops making sense.
 
 **Handoff package** (ch. 20). The fixed set of artifacts that transfers a system to another team: architecture overview, decision records, component contracts, an evaluation framework with its reference set, runbooks, an on-call playbook, and known limitations.
@@ -98,15 +104,23 @@ The **working-memory cliff** (ch. 7). The point where adding context stops helpi
 
 **Hooks** (ch. 21). Shell commands run at fixed lifecycle points, giving deterministic control so an action always happens rather than depending on the model choosing it.
 
+**Idempotency** (ch. 10). The property that performing an operation twice leaves the system in the same state as performing it once. Structural rather than optional, because retrying is on by default and no model-layer control can supply it: a side-effecting tool without it can fire more than once from a single logical call.
+
 **inference_geo** (ch. 17). The request parameter controlling where inference runs, `global` or `us`. Distinct from workspace geography, which is fixed at creation.
 
 **Integration test** (ch. 13). A test anchored to the seam between components, where each side works alone and the contract between them may not.
+
+**Judge drift** (ch. 13). An automated judge whose agreement with human labels held when it was installed and was never remeasured, so its scores keep arriving in the same format while meaning something different. Answered by re-measuring on a schedule, and by reading a fall in agreement as an instrument fault rather than a quality change.
+
+**Managed Agents** (ch. 10). The runtime in which Anthropic supplies the agent harness and, by default, hosts the sandbox the agent's tools run in. Sessions are stateful and their transcripts persist until deleted, and it is documented as not eligible for zero data retention except when self-hosted, nor under HIPAA, which is what disqualifies it before convenience is weighed.
 
 **Managed settings** (ch. 21). The highest layer of the settings precedence stack. Array settings merge, so developers can extend managed lists but not remove from them.
 
 **MCP** (ch. 10). An open protocol connecting model applications to external data and tools over JSON-RPC 2.0, between hosts, clients and servers. The host controls permissions and consent; servers cannot read the whole conversation or see into other servers.
 
 **Memory files** (ch. 21). Loaded at the start of every conversation and treated as context, not as enforced configuration.
+
+**Memory tool** (ch. 7). File operations Claude requests and your application executes against storage you control, with the files persisting between sessions. The third context-lifecycle instrument, and the only one that crosses a session boundary. Not **memory files** (ch. 21), which are Claude Code's own context files.
 
 **Minimum necessary** (ch. 17). The HIPAA rule that only the protected information a purpose requires may be used or disclosed. **Role-based access control implements it**.
 
@@ -116,17 +130,29 @@ The **working-memory cliff** (ch. 7). The point where adding context stops helpi
 
 **Permission mode** (ch. 15, 16). Which actions run without asking. Manual runs reads only, acceptEdits adds file edits and common filesystem commands, auto runs everything with background checks, dontAsk runs only pre-approved tools, bypassPermissions runs everything. Deny rules survive all of them.
 
+**Permission policy** (ch. 10). Which server-executed tool calls run, pause or are refused in a managed session: always_allow, always_ask, or auto, where the server decides. Documented as not a human checkpoint under auto, because an allowed call runs before anyone sees it. Not **permission mode** (ch. 15, 16), which is Claude Code's own setting.
+
 **Plan mode** (ch. 16). Research and proposal with edits blocked until the plan is approved. The reviewer can edit the plan before approving it.
+
+**Position bias** (ch. 13). An automated judge preferring a candidate because of where it sat in the comparison. Removed structurally, by randomizing the order per case or scoring both orders and averaging, never by instructing the judge to ignore position.
 
 **Programmatic tool calling** (ch. 4). Model-written code that calls your tools from inside a code execution container, replacing a round trip per invocation.
 
 **Prompt caching** (ch. 8, 11). Reuse of an identical prefix. Prefixes build tools, then system, then messages, so editing tool definitions invalidates everything. Reads cost 0.1x base input; a 5-minute write costs 1.25x and a 1-hour write 2x.
 
+**Ramp limit** (ch. 10). A cap on how fast an organization's token usage on a model may grow, separate from the per-minute ceilings. Produces a rate limit error while the minute's totals are legal, and is answered by stepping load up gradually rather than by waiting for a reset.
+
 **Refusal** (ch. 11, 13, 15). Returned as a successful HTTP 200, not an error. Carries a policy category that may legitimately be null, and the context must be reset before continuing or refusals repeat.
 
 **Regression test** (ch. 13). A test anchored to behavior that already worked, pinned so a later change cannot quietly remove it. Names the reason a test exists, not the scope it covers, so a regression suite may be built from unit tests, integration tests or both.
 
+**Run-to-run variance** (ch. 14). The spread in results when nothing has changed and the same input is submitted again. Mostly a property of the harness rather than the model. Resolution against it grows with the square root of cases times repetitions, so a difference smaller than the spread is not a result.
+
 **Runbook** (ch. 12). The operator's response document: named alerts, triage steps in order, escalation path, rollback procedure, and pointers to the dashboards and logs. Holds the response, never the decision to fire.
+
+**Self-preference** (ch. 13). An automated judge favoring output that resembles its own. Answered by not making the model under test its own judge: a separate context window at minimum, a different family or a small panel where the call is close.
+
+**Session budget** (ch. 10). A hard ceiling on a managed session's list cost, set at creation in whole US cents. Enforced between model requests, so the request that crosses it finishes and the final cost can land a fraction past the cap, and it cannot be added to a session created without one.
 
 **SIEM** (ch. 15, ch. 17). Security information and event management: the system an organization forwards logs and security events to for correlation, alerting and after-the-fact review. Useful as a record and as an audit destination, including for compliance queries themselves. It observes rather than intervenes, so forwarding to one never satisfies a requirement that something must not happen.
 
@@ -144,11 +170,15 @@ The **working-memory cliff** (ch. 7). The point where adding context stops helpi
 
 **Tenancy** (ch. 9, ch. 17). The boundary inside which a customer's content is held. A constraint that content must not be stored outside it rules out any design creating a durable copy elsewhere, an external index included, independently of that design's other merits.
 
+**Tenant isolation** (ch. 17). The control that evidences that one tenant's material cannot reach another's, by separating what a credential can address rather than by filtering what a component returns. A separate workspace per trust boundary, and on Google Cloud a separate project, because a worker's role spans every workspace in one. Distinct from **tenancy** (ch. 9, ch. 17), which is the boundary itself.
+
 **Token passthrough** (ch. 10). Forwarding a received token to a downstream service. Explicitly forbidden: it circumvents audience controls, misattributes identity in logs, and turns the server into an exfiltration proxy.
 
 **Tool search tool** (ch. 9). Searching a large tool catalog at request time and loading only what a task needs, by regular expression, by natural language against BM25, or by a custom embedding search.
 
 **Unit test** (ch. 13). A test anchored to one component in isolation, with everything it depends on stubbed.
+
+**Verbosity bias** (ch. 13). An automated judge preferring the longer answer. Its tell is that the preferred outputs are reliably longer across cases with nothing else in common. Answered by a rubric stating that length earns nothing on its own, and by scoring against a named list rather than against bulk.
 
 **Webhooks** (ch. 19). Event delivery to endpoints subscribed at the moment of emission. Three attempts, then dropped rather than queued with no signal of loss, and no replay for events emitted while an endpoint was disabled.
 
