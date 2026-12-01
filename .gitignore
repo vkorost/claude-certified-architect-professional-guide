@@ -22,3 +22,7 @@ book/*.docx
 # machine-specific toolchain detail and the defect history, none of which belongs
 # in the published repository.
 CLAUDE.md
+
+# Python bytecode from the tools/ checkers.
+__pycache__/
+*.pyc
