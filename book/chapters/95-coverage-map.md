@@ -8,20 +8,25 @@ that only reports its wins is not a coverage map.*
 
 ## Which blueprint this maps
 
-Anthropic publishes the CCAR-P exam guide, and it has been revised once.
+Anthropic publishes the CCAR-P exam guide, and it has been revised twice. **Identify a guide by
+its effective date, never by its version number**, because two different documents are both
+labeled Version 1.1 and only one of them carries the current blueprint. The one effective
+November 2026 is the earlier blueprint with an administrative revision; the December guide's
+own document control does not mention it.
 
-| | Version 1.0 | Version 1.1 |
-|---|---|---|
-| Effective | July 2026 | **7 December 2026** |
-| Items | 63 | **70**, of which 60 are scored and 10 unscored and unidentified |
-| Item format | Multiple-choice and multiple-response | **Scenario-based** multiple-choice |
-| Blueprint | 38 objectives, written as verb phrases | **39 named skills**, each with a description |
-| Document control | Initial publication | *Revised objectives, descriptions, and sample items* |
+| | July 2026 | November 2026 | **7 December 2026** |
+|---|---|---|---|
+| Version printed | 1.0 | 1.1 | **1.1** |
+| Items | 63 | 63 | **70**, of which 60 are scored and 10 unscored and unidentified |
+| Item format | Multiple-choice and multiple-response | Unchanged | **Scenario-based** multiple-choice |
+| Blueprint | 38 objectives, written as verb phrases | Unchanged | **39 named skills**, each with a description |
+| Document control | Initial publication | *Registration, identification, and support updates* | *Revised objectives, descriptions, and sample items* |
 
-**This map is built against version 1.1, and so are the chapters.** They were written against
-version 1.0 and revised against 1.1 on 30 November 2026: the nine skills the earlier text did
-not reach are now written, and the Coverage column below records the result rather than a
-plan. If you are sitting the exam on or after 7 December 2026, version 1.1 is your blueprint.
+**This map is built against the guide effective 7 December 2026, and so are the chapters.**
+They were written against the July guide and revised on 30 November 2026: the nine skills the
+earlier text did not reach are now written, and the Coverage column below records the result
+rather than a plan. If you are sitting the exam on or after 7 December 2026, the guide
+effective that day is your blueprint.
 
 The reweighting is the part that should change your reading order:
 
@@ -98,7 +103,7 @@ names the section, so you can tell what is newly written from what the book alwa
 | **Prompt Injection Surface and Controls**, preventing untrusted content from being treated as instruction when context includes retrieved documents, tool results, MCP server responses, or third-party Skills | Chapter 15, *The Safety Stack, and Where the Guardrails Sit* | Covered: *A Skill's Description Is Loaded Before Anything Triggers It* adds third-party Skills as a channel, turning on the documented fact that a Skill's description sits in the system prompt before anything triggers it (added 2026-11-30) |
 | **Risk Assessment and Ranking**, ranking attack surface, failure modes, token and quota exhaustion, and dependency and supply-chain risk by exposure | Chapter 15, *The Safety Stack, and Where the Guardrails Sit* | Covered |
 | **Human-in-the-Loop Checkpoints**, where gates must sit in a workflow containing irreversible or high-stakes actions, pausing execution without stalling acceptable-risk paths | Chapter 16, *Human Review by Stakes, Not by Volume* | Covered |
-| **Architectural Controls for Compliance Obligations**, residency and deployment surface, retention and zero-data-retention configuration, PII detection and redaction, audit logging, and tenant isolation, selected to evidence a stated obligation | Chapter 17, *Proving It to Someone Who Was Not There* | Covered: *Tenant Isolation Is Evidenced by Separation, Not by Filtering* adds the missing control, including the documented trap that a separate workspace does not separate cloud permissions (added 2026-11-30). Note that version 1.1 no longer names GDPR, HIPAA, or FedRAMP, and asks instead which control evidences the obligation |
+| **Architectural Controls for Compliance Obligations**, residency and deployment surface, retention and zero-data-retention configuration, PII detection and redaction, audit logging, and tenant isolation, selected to evidence a stated obligation | Chapter 17, *Proving It to Someone Who Was Not There* | Covered: *Tenant Isolation Is Evidenced by Separation, Not by Filtering* adds the missing control, including the documented trap that a separate workspace does not separate cloud permissions (added 2026-11-30). Note that the December guide no longer names GDPR, HIPAA, or FedRAMP, and asks instead which control evidences the obligation |
 | **Bias Source Identification and Mitigation**, distinguishing data bias from prompt-framing and evaluation-design bias when outputs differ across groups, and matching the mitigation to the source | Chapter 17, *Proving It to Someone Who Was Not There* | Covered |
 
 ## Domain 6: Stakeholder Communication and Lifecycle Management (7% of the exam)
