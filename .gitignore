@@ -23,6 +23,9 @@ book/*.docx
 # in the published repository.
 CLAUDE.md
 
-# Python bytecode from the tools/ checkers.
+# Local checkers and their bytecode. These are working instruments for whoever
+# is editing the book, not part of what a reader downloads, so they stay on
+# disk and out of the repository.
+tools/
 __pycache__/
 *.pyc
